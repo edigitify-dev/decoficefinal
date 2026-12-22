@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #eaeaea;
+  --foreground: #0f0f0f;
+  --brand: #25975b;
+  --gutter: clamp(24px, 6.666667vw, 128px);
+  --motion-panel: 500ms;
+  --motion-hover: 300ms;
+  --motion-easing: ease-in-out;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: #eaeaea;
+  --color-ink: #0f0f0f;
+  --color-brand: #25975b;
+  --font-sans: var(--font-manrope-family), Arial, sans-serif;
+  --font-sora: var(--font-sora-family), Arial, sans-serif;
+  --font-cormorant: var(--font-cormorant-family), Georgia, serif;
+  --font-open-sans: var(--font-open-sans-family), Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

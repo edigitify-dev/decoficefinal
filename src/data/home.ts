@@ -1,0 +1,197 @@
+import { assets } from "@/config/assets";
+
+export const navigation = [
+  { label: "Projects", href: "#projects" },
+  { label: "Real Estate Solution", href: "#locations" },
+  { label: "About Us", href: "#about" },
+  { label: "Start Your Project", href: "#contact" },
+  { label: "Blog", href: "/blog" },
+] as const;
+
+export const statistics = [
+  { value: "228+", label: "Projects Delivered" },
+  { value: "180+", label: "Clients Served" },
+  { value: "18+", label: "Cities in India" },
+  { value: "32+", label: "International Projects" },
+] as const;
+
+export const disciplines = [
+  {
+    title: "Residential",
+    image: assets.residential,
+    description:
+      "Luxury homes, villas, kothis and farmhouses, designed and built as one. Architecture, interiors and turnkey construction for families across 18 cities in India.",
+    cta: "Explore Residential",
+    imageClass: "residential",
+  },
+  {
+    title: "Resorts & Hotels",
+    image: assets.hospitality,
+    description:
+      "Experience-led resorts and boutique hotels, designed and built turnkey, with collaborations that help owners lease to established hotel chains.",
+    cta: "Explore Resorts & Hotels",
+    imageClass: "hospitality",
+  },
+  {
+    title: "Commercial",
+    image: assets.commercial,
+    description:
+      "Offices and retail spaces planned around how your team works and how your brand is experienced, delivered design and build.",
+    cta: "Explore Commercial",
+    imageClass: "commercial",
+  },
+] as const;
+
+export const projectQualities = [
+  {
+    title: "Light, Planned In",
+    description: "Daylight and views considered from the first sketch.",
+  },
+  {
+    title: "Calm, Generous Rooms",
+    description: "Proportion and flow that make a space feel effortless.",
+  },
+  {
+    title: "Indoors Meets Outdoors",
+    description: "Courtyards, gardens and terraces designed with the building.",
+  },
+  {
+    title: "Materials That Age Well",
+    description: "Honest finishes chosen to last, not just to impress.",
+  },
+  {
+    title: "Built As Designed",
+    description: "Drawings carried through to site, detail by detail.",
+  },
+] as const;
+
+export const partners = [
+  { title: "Architects", description: "COA-registered architects." },
+  {
+    title: "Developers",
+    description: "Shared ambition and scale, from land to finished community.",
+  },
+  {
+    title: "Local Artists",
+    description: "Murals, sculpture and handmade pieces that give each home its soul.",
+  },
+  {
+    title: "Master Craftsmen",
+    description: "Stone, wood, metal and lime, worked with traditional skill and care.",
+  },
+  {
+    title: "Liaison Partners",
+    description:
+      "Approvals and permissions handled locally, so your project moves without friction.",
+  },
+] as const;
+
+export const philosophy = [
+  {
+    title: "Design-led thinking",
+    description: "Every project begins with thoughtful planning and a clear vision.",
+  },
+  {
+    title: "Integrated execution",
+    description:
+      "From architectural planning and design to construction and interiors under one roof.",
+  },
+  {
+    title: "Purposeful outcomes",
+    description:
+      "We focus on creating spaces that balance aesthetics, functionality and long-term value.",
+  },
+] as const;
+
+export const indianCities = [
+  ["Delhi", "Noida", "Gurugram", "Vrindavan", "Sonipat", "Punjab"],
+  ["Hyderabad", "Kerala", "Dehradun", "Jim Corbett", "Mumbai", "Alibaug"],
+  ["Madhya Pradesh", "Chandigarh", "Bangalore", "Jaipur", "Pune", "Goa"],
+] as const;
+
+export const countries = [
+  ["United Arab Emirates", "United Kingdom", "Unites States", "Saudi Arabia", "Canada", "Qatar"],
+  ["Australia", "Maldives", "Indonesia", "Singapore"],
+] as const;
+
+export const faqs = [
+  {
+    question: "How long does an office or retail fit-out take?",
+    answer:
+      "Interior fit-outs are handed over in 15 to 90 days, depending on the size and scale of the project.",
+  },
+  {
+    question: "What happens after I submit the enquiry?",
+    answer:
+      "Share your project details so the team can discuss your space, requirements and next steps with you.",
+  },
+  {
+    question: "What do you need from me to get started?",
+    answer:
+      "Tell us about your location, space, project requirements, budget and preferred timeline. Existing plans and site photographs can help with the initial discussion.",
+  },
+  {
+    question: "How soon will I receive a proposal?",
+    answer:
+      "The proposal timeline depends on your project and the information available. Discuss your requirements with the team to agree on the next steps.",
+  },
+  {
+    question: "How much does a fit-out cost?",
+    answer:
+      "Costs depend on the area, design, materials and scope of work. Share your brief for a project-specific discussion.",
+  },
+  {
+    question: "Can we mix packages?",
+    answer:
+      "Discuss the combination of services you need with the team so your proposal can reflect your project scope.",
+  },
+  {
+    question: "How are payments structured?",
+    answer: "Pay in phases tied to project milestones, not large lump sums upfront.",
+  },
+  {
+    question: "Are rates based on carpet area or built-up area?",
+    answer:
+      "The area and measurement basis should be confirmed in your project proposal before work begins.",
+  },
+  {
+    question: "What if the scope changes during the project?",
+    answer:
+      "Discuss any changes with your project team so the revised scope, cost and timeline can be agreed before the additional work starts.",
+  },
+] as const;
+
+export const footerGroups = [
+  {
+    title: "What we do",
+    links: [
+      "Residential",
+      "Commercial",
+      "Resorts & Hotels",
+      "Weekend Homes",
+      "For NRIs",
+      "International",
+    ],
+  },
+  { title: "Discover", links: ["About Us", "Contact Us", "Career"] },
+  {
+    title: "Policies",
+    links: [
+      "Privacy Policy",
+      "Onboarding Policy",
+      "Shipping & Delivery Policy",
+      "Pricing Policy",
+      "Copyright & Trademark Policy",
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      "Terms & Conditions",
+      "Terms of Use Agreement",
+      "Professional Payment",
+      "Refund / Return Policy",
+    ],
+  },
+  { title: "Explore", links: ["Projects", "Blogs"] },
+] as const;
