@@ -31,6 +31,52 @@ test("homepage renders original assets without browser errors", async ({ page })
   await page.screenshot({ path: "/tmp/decofice-desktop.png", fullPage: true });
 });
 
+for (const viewport of [
+  { width: 1440, height: 1000 },
+  { width: 390, height: 844 },
+]) {
+  test(`hero parallax preserves readability and respects reduced motion at ${viewport.width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const background = page.locator(".hero-background");
+    const heading = page.locator("#hero-title");
+    const offset = (selector: string) =>
+      page.locator(selector).evaluate((element) => {
+        const transform = getComputedStyle(element).transform;
+        return transform === "none" ? 0 : new DOMMatrix(transform).m42;
+      });
+
+    await page.evaluate(() => window.scrollTo({ top: 400, behavior: "instant" }));
+    await expect.poll(() => offset("#hero-title")).toBeGreaterThan(0);
+    const headingOffset = await offset("#hero-title");
+    expect(await offset(".hero-background")).toBeGreaterThan(headingOffset);
+    expect(headingOffset).toBeLessThan(25);
+    const headingBox = await heading.boundingBox();
+    const descriptionBox = await page.locator(".hero-description").boundingBox();
+    expect(headingBox).not.toBeNull();
+    expect(descriptionBox!.y).toBeGreaterThan(headingBox!.y + headingBox!.height);
+    expect(
+      await background.evaluate((element) => element.getBoundingClientRect().top),
+    ).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(background).toHaveCSS("transform", "none");
+    await expect(heading).toHaveCSS("transform", "none");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await expect.poll(() => offset("#hero-title")).toBeGreaterThan(0);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await expect.poll(() => offset("#hero-title")).toBe(0);
+    await expect.poll(() => offset(".hero-background")).toBe(0);
+  });
+}
+
 test("about and service panels reproduce the 500 ms click transitions", async ({ page }) => {
   await page.goto("/");
   const about = page.locator("#about");
@@ -115,6 +161,90 @@ for (const viewport of [
     await expect
       .poll(() => panel.evaluate((element) => Math.round(element.getBoundingClientRect().top)))
       .toBe(0);
+  });
+}
+
+for (const viewport of [
+  { width: 1440, height: 1000 },
+  { width: 1280, height: 650 },
+  { width: 390, height: 844 },
+]) {
+  test(`process highlights fixed visible steps while pinned at ${viewport.width}×${viewport.height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    const track = page.locator("#process");
+    const panel = track.locator(".process-section");
+    const rail = track.locator(".process-timeline");
+    await expect(panel).toHaveCount(1);
+    await expect(track.locator(".process-step")).toHaveCount(5);
+    const start = await track.evaluate(
+      (element) => element.getBoundingClientRect().top + window.scrollY,
+    );
+    const panelHeight = await panel.evaluate((element) => element.getBoundingClientRect().height);
+    const scrollToPhase = async (phase: number) => {
+      await page.evaluate(
+        (top) => window.scrollTo({ top, behavior: "instant" }),
+        start + phase * panelHeight,
+      );
+    };
+
+    await page.evaluate(() => document.fonts.ready);
+    await scrollToPhase(0.25);
+    const getPositions = () =>
+      panel.evaluate((element) => {
+        const panelBox = element.getBoundingClientRect();
+        return Array.from(element.querySelectorAll(".process-step")).map((step) => {
+          const box = step.getBoundingClientRect();
+          return { x: Math.round(box.left - panelBox.left), y: Math.round(box.top - panelBox.top) };
+        });
+      });
+    const initialPositions = await getPositions();
+
+    for (const [index, title] of [
+      "Discover",
+      "Design",
+      "Approvals",
+      "Build",
+      "Handover",
+    ].entries()) {
+      await scrollToPhase(index + 0.25);
+      const current = track.locator('.process-step[aria-current="step"]');
+      await expect(current).toHaveCount(1);
+      await expect(current.getByRole("heading")).toHaveText(title);
+      await expect
+        .poll(() => panel.evaluate((element) => Math.round(element.getBoundingClientRect().top)))
+        .toBe(0);
+      await expect(rail).toHaveCSS("transform", "none");
+      await expect.poll(getPositions).toEqual(initialPositions);
+      for (const heading of await track.getByRole("heading", { level: 3 }).all()) {
+        await expect(heading).toBeInViewport({ ratio: 1 });
+      }
+      await expect(current).toHaveCSS("opacity", "1");
+      await expect(current.locator(".process-step-copy")).toBeInViewport({ ratio: 1 });
+    }
+
+    await scrollToPhase(4.9);
+    await expect(track.locator('[aria-current="step"] h3')).toHaveText("Handover");
+    await expect
+      .poll(() => panel.evaluate((element) => Math.round(element.getBoundingClientRect().top)))
+      .toBe(0);
+    await scrollToPhase(5.5);
+    await expect
+      .poll(() => panel.evaluate((element) => element.getBoundingClientRect().top))
+      .toBeLessThan(0);
+    await expect(
+      page.locator(".philosophy-section").getByRole("heading", { name: "Design-led thinking" }),
+    ).toBeInViewport();
+
+    await scrollToPhase(1.25);
+    await expect(track.locator('[aria-current="step"] h3')).toHaveText("Design");
+    await expect(rail).toHaveCSS("transform", "none");
+    await expect.poll(getPositions).toEqual(initialPositions);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
   });
 }
 

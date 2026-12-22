@@ -45,22 +45,27 @@ export const disciplines = [
 export const projectQualities = [
   {
     title: "Light, Planned In",
+    titleLines: ["Light, Planned", "In"],
     description: "Daylight and views considered from the first sketch.",
   },
   {
     title: "Calm, Generous Rooms",
+    titleLines: ["Calm, Generous", "Rooms"],
     description: "Proportion and flow that make a space feel effortless.",
   },
   {
     title: "Indoors Meets Outdoors",
+    titleLines: ["Indoors Meets", "Outdoors"],
     description: "Courtyards, gardens and terraces designed with the building.",
   },
   {
     title: "Materials That Age Well",
+    titleLines: ["Materials That Age", "Well"],
     description: "Honest finishes chosen to last, not just to impress.",
   },
   {
     title: "Built As Designed",
+    titleLines: ["Built As", "Designed"],
     description: "Drawings carried through to site, detail by detail.",
   },
 ] as const;
@@ -83,6 +88,31 @@ export const partners = [
     title: "Liaison Partners",
     description:
       "Approvals and permissions handled locally, so your project moves without friction.",
+  },
+] as const;
+
+export const processSteps = [
+  {
+    title: "Discover",
+    description:
+      "We listen to how you want to live, work or host, and study your site, brief and budget.",
+  },
+  {
+    title: "Design",
+    description:
+      "Architecture and interiors developed together, and reviewed in 3D before anything is built.",
+  },
+  {
+    title: "Approvals",
+    description: "Drawings prepared and approvals coordinated with the local authorities.",
+  },
+  {
+    title: "Build",
+    description: "Turnkey construction across India, or design support for your local team abroad.",
+  },
+  {
+    title: "Handover",
+    description: "Snags closed, documents handed over, and your space ready to use.",
   },
 ] as const;
 

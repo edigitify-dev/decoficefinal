@@ -17,7 +17,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className={`${sora.variable} ${cormorant.variable} ${manrope.variable} ${openSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      {/* Grammarly can add body attributes before React hydrates. */}
+      <body className="min-h-full" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

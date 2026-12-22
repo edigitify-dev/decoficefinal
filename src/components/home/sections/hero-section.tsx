@@ -2,14 +2,11 @@ import Image from "next/image";
 import { assets } from "@/config/assets";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ButtonLink } from "@/components/ui/button-link";
+import { HeroParallax } from "./hero-parallax";
 
 export function HeroSection() {
   return (
-    <section
-      id="home"
-      className="hero-section relative overflow-hidden text-white"
-      aria-labelledby="hero-title"
-    >
+    <HeroParallax>
       <div className="hero-background" aria-hidden="true">
         <Image
           src={assets.heroPool}
@@ -50,6 +47,6 @@ export function HeroSection() {
           </ButtonLink>
         </div>
       </div>
-    </section>
+    </HeroParallax>
   );
 }

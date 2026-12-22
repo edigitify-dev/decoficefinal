@@ -41,7 +41,13 @@ export function ProjectsSection() {
               height={1}
               className="project-rule"
             />
-            <h3>{project.title}</h3>
+            <h3>
+              {project.titleLines.map((line) => (
+                <span className="block" key={line}>
+                  {line}
+                </span>
+              ))}
+            </h3>
             <p>{project.description}</p>
           </article>
         ))}

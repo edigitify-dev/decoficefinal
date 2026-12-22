@@ -46,10 +46,15 @@ Static sections use server components. Client components are limited to navigati
 
 The source desktop frame is **1440 × 17439**. The implementation uses the original assets and unfilled media placeholders. The “What we do” introduction, Residential, Resorts & Hotels, and Commercial share one interactive section; all duplicate discipline sections have been removed. Layouts reflow for mobile; the project gallery scrolls horizontally on small screens.
 
+The hero adds subtle scroll parallax: the background moves more than the heading, with bounded travel to keep the text readable. Navigation, descriptive copy, and buttons retain their normal scroll positions. The effect reverses when scrolling upward and is disabled when reduced motion is preferred.
+
+The Process section follows the supplied replacement screenshot for frame `3329:1684`: a five-step timeline (Discover, Design, Approvals, Build, Handover) with a green radial glow and a marked ruler. All five steps stay visible in fixed positions while the section is pinned. Scrolling changes only the active step's highlight and ruler marker; the timeline does not move horizontally. Smaller screens use a compact vertical arrangement. On short phone screens, all five step names remain visible with the active description below. Scrolling upward reverses the highlight sequence, and the panel releases after Handover has had a full viewport of reading time.
+
 | Interaction                                                            | Trigger                       | Duration | Easing      |
 | ---------------------------------------------------------------------- | ----------------------------- | -------- | ----------- |
 | About introduction/details                                             | Click or keyboard activation  | 500 ms   | ease-in-out |
 | Disciplines introduction → Residential → Resorts & Hotels → Commercial | Scroll through pinned section | 500 ms   | ease-in-out |
+| Process: Discover → Design → Approvals → Build → Handover              | Scroll through pinned section | 500 ms   | ease-in-out |
 | Services image contraction and type reveal                             | Click or keyboard activation  | 500 ms   | ease-in-out |
 | Consultation row color and type enlargement                            | Hover or keyboard focus       | 300 ms   | ease-in-out |
 
@@ -78,4 +83,5 @@ Browser checks use an installed Google Chrome. They reuse a running local server
 - The initial FAQ answer and testimonial text reproduce the design. Answers hidden in the source frame are provisional copy in `src/data/home.ts` and should be reviewed before launch.
 - Blog, career, legal, and policy links are reserved routes for the rest of the site; this project implements the requested homepage only. Social account destinations were not supplied, so the source icons are displayed without fabricated profile links.
 - Further Figma reads reached the source account's Starter-plan limit after the homepage, original assets, hero render, and transition variants had been retrieved. Full-resolution visual review was available for the hero; full-page visual review used the original overview and section measurements. A pixel-perfect sign-off for the entire page still requires a full-resolution reference export.
+
 # decoficefinal

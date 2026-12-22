@@ -71,10 +71,10 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <p className="footer-wordmark font-sora font-bold" aria-hidden="true">
-        DECOFICE
-      </p>
-      <div className="footer-glass" aria-hidden="true" />
+      <div className="footer-wordmark font-sora font-bold" aria-hidden="true">
+        <span className="footer-wordmark-text">DECOFICE</span>
+        <span className="footer-wordmark-blur">DECOFICE</span>
+      </div>
     </footer>
   );
 }
