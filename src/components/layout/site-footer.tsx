@@ -16,7 +16,13 @@ const anchors: Record<string, string> = {
   Blogs: "/blog",
 };
 
-export function SiteFooter({ sectionBaseHref = "" }: { sectionBaseHref?: "" | "/" } = {}) {
+export function SiteFooter({
+  sectionBaseHref = "",
+  contactHref = "#contact",
+}: {
+  sectionBaseHref?: "" | "/";
+  contactHref?: string;
+} = {}) {
   return (
     <footer className="site-footer relative overflow-hidden bg-ink" aria-label="Site footer">
       <div className="footer-main content-container grid">
@@ -38,14 +44,16 @@ export function SiteFooter({ sectionBaseHref = "" }: { sectionBaseHref?: "" | "/
             <ul>
               {group.links.map((label) => {
                 const href =
-                  anchors[label] ??
-                  `/${label.toLowerCase().replaceAll(" & ", "-").replaceAll(" / ", "-").replaceAll(" ", "-")}`;
+                  label === "Contact Us"
+                    ? contactHref
+                    : (anchors[label] ??
+                      `/${label.toLowerCase().replaceAll(" & ", "-").replaceAll(" / ", "-").replaceAll(" ", "-")}`);
 
                 return (
                   <li key={label}>
                     <a
                       href={
-                        href.startsWith("#") && href !== "#contact"
+                        href.startsWith("#") && label !== "Contact Us"
                           ? `${sectionBaseHref}${href}`
                           : href
                       }
