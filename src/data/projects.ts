@@ -7,7 +7,7 @@ export const projectCategories = [
 ] as const;
 
 export type ProjectCategory = (typeof projectCategories)[number]["name"];
-export type ProjectType = "Bungalow" | "Apartment" | "Villa" | "Cafe";
+export type ProjectType = "Bungalow" | "Apartment" | "Villa" | "Farmhouse" | "Cafe";
 
 export type Project = {
   id: string;
@@ -25,25 +25,32 @@ export const featuredProjects: Record<string, Omit<Project, "id">> = {
     title: "Orchard House",
     type: "Bungalow",
     category: "Residential",
-    // Add the original interior photograph when it is supplied.
-    image: undefined,
-    alt: "A warm living room with a long sofa and views into a garden",
+    image: "/projects/orchard-house/01.webp",
+    alt: "A tree growing beside the pool courtyard and stone walls at Orchard House",
   },
   magnolias: {
     slug: "magnolias",
     title: "Magnolias",
     type: "Apartment",
     category: "Residential Interiors",
-    image: undefined,
-    alt: "An apartment living room with warm finishes and panoramic windows",
+    image: "/projects/magnolias/01.webp",
+    alt: "White curved sofas, artwork and indoor plants in the Magnolias living room",
   },
   hills: {
     slug: "house-on-the-hills",
     title: "House on the Hills",
     type: "Villa",
     category: "Residential",
-    image: undefined,
-    alt: "A light-filled villa interior with curved seating and floor-to-ceiling windows",
+    image: "/projects/house-on-the-hills/01.webp",
+    alt: "A covered terrace and infinity pool overlooking a misty hillside",
+  },
+  courtyard: {
+    slug: "courtyard-house",
+    title: "Courtyard House",
+    type: "Farmhouse",
+    category: "Residential",
+    image: "/projects/courtyard-house/01.webp",
+    alt: "Brick and exposed concrete volumes set among landscaped gardens at Courtyard House",
   },
   uncafe: {
     slug: "uncafe",
@@ -55,12 +62,12 @@ export const featuredProjects: Record<string, Omit<Project, "id">> = {
   },
 };
 
-// Preview cards and catalogue totals follow the supplied UI until the full catalogue is supplied.
+// The first row follows the source featured-project order. Remaining preview entries are retained.
 const previewOrder = [
   "orchard",
-  "magnolias",
   "hills",
-  "uncafe",
+  "magnolias",
+  "courtyard",
   "hills",
   "uncafe",
   "orchard",
@@ -76,4 +83,10 @@ export const projectPreviews: Project[] = previewOrder.map((key, index) => ({
   id: `${key}-${index}`,
 }));
 
-export const projectTypes: readonly ProjectType[] = ["Bungalow", "Apartment", "Villa", "Cafe"];
+export const projectTypes: readonly ProjectType[] = [
+  "Bungalow",
+  "Apartment",
+  "Villa",
+  "Farmhouse",
+  "Cafe",
+];

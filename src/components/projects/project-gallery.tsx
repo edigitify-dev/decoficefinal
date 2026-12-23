@@ -58,7 +58,7 @@ export function ProjectGallery({
                 alt={photo.alt}
                 fill
                 preload={index === 0}
-                className="object-cover object-center"
+                className={`${photo.fit === "contain" ? "object-contain" : "object-cover"} object-center`}
                 sizes="(max-width: 639px) calc(100vw - 48px), 86.666667vw"
               />
             )}
@@ -143,7 +143,7 @@ export function ProjectGallery({
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  className="object-cover"
+                  className={photo.fit === "contain" ? "object-contain" : "object-cover"}
                   sizes="(max-width: 639px) 44vw, 19.259259vw"
                 />
               )}

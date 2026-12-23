@@ -11,6 +11,9 @@ test("project library renders without overflow or browser errors", async ({ page
     await expect(page).toHaveTitle("Projects | Decofice");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Spaces That Inspire");
     await expect(page.getByRole("article")).toHaveCount(12);
+    expect(
+      (await page.getByRole("article").getByRole("heading").allTextContents()).slice(0, 4),
+    ).toEqual(["Orchard House", "House on the Hills", "Magnolias", "Courtyard House"]);
     await expect(page.getByRole("status")).toHaveText("Showing 12 of 159");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
@@ -37,8 +40,8 @@ test("category and type filters combine, reset and recover from empty results", 
   const categories = page.getByRole("group", { name: "Filter projects by category" });
   const type = page.getByRole("combobox", { name: "Filter by project type" });
   await categories.getByRole("button", { name: "Residential 109", exact: true }).click();
-  await expect(page.getByRole("article")).toHaveCount(6);
-  await expect(page.getByRole("status")).toHaveText("Showing 6 of 109");
+  await expect(page.getByRole("article")).toHaveCount(7);
+  await expect(page.getByRole("status")).toHaveText("Showing 7 of 109");
   await type.selectOption("Villa");
   await expect(page.getByRole("article")).toHaveCount(3);
   for (const article of await page.getByRole("article").all()) {
@@ -66,6 +69,9 @@ test("category and type filters combine, reset and recover from empty results", 
   await type.selectOption("Bungalow");
   await expect(type).toHaveValue("Bungalow");
   await expect(page.getByRole("article")).toHaveCount(3);
+  await type.selectOption("Farmhouse");
+  await expect(page.getByRole("article")).toHaveCount(1);
+  await expect(page.getByRole("article").getByRole("heading")).toHaveText("Courtyard House");
 });
 
 test("Projects links connect the homepage, About page and mobile menu", async ({ page }) => {

@@ -10,7 +10,8 @@ export function ProjectDetailPage({ project }: { project: ProjectDetail }) {
     ...(project.size ? [["Size", project.size]] : []),
     ["Type", project.type],
     ["Category", project.category],
-    ...(project.services ? [["Services", project.services]] : []),
+    ...(project.scope ? [["Scope", project.scope]] : []),
+    ...(project.architect ? [["Architect", project.architect]] : []),
   ];
 
   return (
