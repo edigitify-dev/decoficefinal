@@ -42,7 +42,7 @@ export function HeroSection() {
         </p>
         <div className="hero-actions flex items-center justify-center">
           <ButtonLink href="#contact">Submit Your Enquiry</ButtonLink>
-          <ButtonLink href="#projects" variant="outline" arrow={false}>
+          <ButtonLink href="/projects" variant="outline" arrow={false}>
             Explore Projects
           </ButtonLink>
         </div>

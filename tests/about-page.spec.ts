@@ -132,7 +132,7 @@ test("homepage CTA and footer are connected on the About page", async ({ page })
     const footer = page.getByRole("contentinfo");
     await expect(footer.getByRole("link", { name: "Projects", exact: true })).toHaveAttribute(
       "href",
-      "/#projects",
+      "/projects",
     );
     await expect(footer.getByRole("link", { name: "Contact Us", exact: true })).toHaveAttribute(
       "href",

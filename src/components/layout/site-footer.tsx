@@ -12,7 +12,7 @@ const anchors: Record<string, string> = {
   International: "#locations",
   "About Us": "/about-us",
   "Contact Us": "#contact",
-  Projects: "#projects",
+  Projects: "/projects",
   Blogs: "/blog",
 };
 

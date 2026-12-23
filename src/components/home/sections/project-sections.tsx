@@ -53,7 +53,7 @@ export function ProjectsSection() {
         ))}
       </div>
       <div className="projects-action flex justify-center">
-        <ButtonLink href="#disciplines">Explore Projects</ButtonLink>
+        <ButtonLink href="/projects">Explore Projects</ButtonLink>
       </div>
     </section>
   );
