@@ -1,10 +1,35 @@
 import Image from "next/image";
 import { assets } from "@/config/assets";
 import { philosophy } from "@/data/home";
-import { ProcessTimeline } from "./process-timeline";
 
 export function ProcessSection() {
-  return <ProcessTimeline />;
+  return (
+    <section
+      className="process-section section-space relative overflow-hidden bg-ink text-paper"
+      aria-labelledby="process-title"
+    >
+      <div className="content-container relative">
+        <h2 className="display-heading" id="process-title">
+          The process
+          <br />
+          From Idea to Reality
+        </h2>
+        <div className="process-description">
+          <p className="process-number font-sora font-bold text-brand">01</p>
+          <h3 className="font-cormorant font-bold">Discover</h3>
+          <p>
+            Decofice is an integrated design and development company bringing architecture,
+            planning, construction and execution together.
+          </p>
+        </div>
+      </div>
+      <div className="process-arc" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((index) => (
+          <span key={index} className={`process-tile process-tile--${index}`} />
+        ))}
+      </div>
+    </section>
+  );
 }
 
 export function PhilosophySection() {
