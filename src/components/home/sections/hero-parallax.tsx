@@ -22,15 +22,20 @@ export function HeroParallax({ children }: { children: ReactNode }) {
       if (motionPreference.matches) {
         previousDistance = -1;
         hero.style.removeProperty("--hero-background-offset");
-        hero.style.removeProperty("--hero-heading-offset");
+        hero.style.removeProperty("--hero-background-scale");
+        hero.style.removeProperty("--hero-reveal-inset");
+        hero.style.removeProperty("--hero-content-offset");
         return;
       }
 
       const distance = Math.min(heroHeight, Math.max(0, window.scrollY - heroTop));
       if (distance === previousDistance) return;
       previousDistance = distance;
+      const progress = heroHeight > 0 ? distance / heroHeight : 0;
       hero.style.setProperty("--hero-background-offset", `${Math.min(distance * 0.12, 96)}px`);
-      hero.style.setProperty("--hero-heading-offset", `${Math.min(distance * 0.035, 18)}px`);
+      hero.style.setProperty("--hero-background-scale", `${1.025 + progress * 0.055}`);
+      hero.style.setProperty("--hero-reveal-inset", `${14 * (1 - progress)}%`);
+      hero.style.setProperty("--hero-content-offset", `${Math.max(-120, -distance * 0.14)}px`);
     }
 
     function scheduleUpdate() {
@@ -57,7 +62,9 @@ export function HeroParallax({ children }: { children: ReactNode }) {
       motionPreference.removeEventListener("change", scheduleUpdate);
       if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
       hero.style.removeProperty("--hero-background-offset");
-      hero.style.removeProperty("--hero-heading-offset");
+      hero.style.removeProperty("--hero-background-scale");
+      hero.style.removeProperty("--hero-reveal-inset");
+      hero.style.removeProperty("--hero-content-offset");
     };
   }, []);
 

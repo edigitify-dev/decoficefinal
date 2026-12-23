@@ -19,7 +19,6 @@ export function HomePage() {
       <main id="main-content">
         <HeroSection />
         <AboutSection />
-        <AboutSection initialExpanded />
         <DisciplinesSection />
         <ProjectsSection />
         <DesignStylesSection />

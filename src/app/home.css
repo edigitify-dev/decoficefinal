@@ -114,18 +114,25 @@
   inset: 0;
 }
 .hero-background {
-  transform: translate3d(0, var(--hero-background-offset, 0px), 0);
+  transform:
+    translate3d(0, var(--hero-background-offset, 0px), 0)
+    scale(var(--hero-background-scale, 1.025));
+  clip-path: inset(0 0 var(--hero-reveal-inset, 14%) 0);
+  transform-origin: center center;
   will-change: transform;
 }
-#hero-title {
-  transform: translate3d(0, var(--hero-heading-offset, 0px), 0);
+.hero-content {
+  transform: translate3d(0, var(--hero-content-offset, 0px), 0);
   will-change: transform;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-background,
-  #hero-title {
+  .hero-content {
     transform: none;
     will-change: auto;
+  }
+  .hero-background {
+    clip-path: none;
   }
 }
 .hero-sky,
@@ -204,9 +211,15 @@
   border-width: 0.5px;
 }
 
-/* Click-triggered about variants: 500 ms, ease-in-out. */
+/* The About panel stays pinned while its image and copy trade sides. */
+.about-scroll-track {
+  position: relative;
+  height: 180svh;
+}
 .about-section {
-  height: 920px;
+  position: sticky;
+  top: 0;
+  height: 100svh;
 }
 .about-intro {
   position: absolute;
@@ -248,8 +261,8 @@
   opacity: 0;
   transform: translateX(24px);
   transition:
-    opacity var(--motion-panel) var(--motion-easing),
-    transform var(--motion-panel) var(--motion-easing);
+    opacity var(--motion-panel) var(--motion-easing) 0s,
+    transform var(--motion-panel) var(--motion-easing) 0s;
   pointer-events: none;
 }
 .about-description {
@@ -305,6 +318,8 @@
 .about-section.is-expanded .about-details {
   opacity: 1;
   transform: translateX(0);
+  transition-duration: 180ms;
+  transition-delay: 320ms;
 }
 
 /* A native sticky track gives each discipline one viewport of scroll time. */
@@ -1719,6 +1734,10 @@
   }
   .about-section {
     height: 850px;
+    top: auto;
+  }
+  .about-scroll-track {
+    height: auto;
   }
   .about-intro {
     top: 90px;
@@ -1748,6 +1767,10 @@
   .about-details {
     inset: 360px 24px auto;
     height: 490px;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+    pointer-events: auto;
   }
   .about-description {
     top: 0;
@@ -1781,6 +1804,14 @@
   }
   .about-section.is-expanded .about-intro {
     transform: translateY(-24px);
+  }
+  .about-intro {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  .about-visual {
+    top: 0;
+    height: 320px;
   }
   .discipline-intro-title {
     top: 8.421053%;

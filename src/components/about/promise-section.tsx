@@ -59,7 +59,7 @@ export function PromiseSection({ image }: { image?: string }) {
                   id={`promise-trigger-${index}`}
                   aria-expanded={isActive}
                   aria-controls={`promise-panel-${index}`}
-                  onClick={() => setActiveIndex(isActive ? null : index)}
+          the         onClick={() => setActiveIndex(isActive ? null : index)}
                   className={`flex w-full items-baseline gap-3 text-left font-sora font-bold transition-colors duration-500 ease-in-out hover:text-ink motion-reduce:transition-none md:gap-[1.666667vw] ${isActive ? "text-ink" : "text-[#b6b6b6]"}`}
                 >
                   <span className="shrink-0 text-[28px] leading-[1.25] md:text-[clamp(20px,2.222222vw,42px)]">
