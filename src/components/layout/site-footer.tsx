@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { assets } from "@/config/assets";
 import { footerGroups } from "@/data/home";
 
@@ -9,20 +10,20 @@ const anchors: Record<string, string> = {
   "Weekend Homes": "#projects",
   "For NRIs": "#locations",
   International: "#locations",
-  "About Us": "#about",
+  "About Us": "/about-us",
   "Contact Us": "#contact",
   Projects: "#projects",
   Blogs: "/blog",
 };
 
-export function SiteFooter() {
+export function SiteFooter({ sectionBaseHref = "" }: { sectionBaseHref?: "" | "/" } = {}) {
   return (
     <footer className="site-footer relative overflow-hidden bg-ink" aria-label="Site footer">
       <div className="footer-main content-container grid">
         <div className="footer-brand">
-          <a href="#home" aria-label="Decofice home">
+          <Link href="/" aria-label="Decofice home">
             <Image src={assets.footerLogo} width={66} height={64} alt="Decofice" />
-          </a>
+          </Link>
           <p>Experience The Dream</p>
           <Image src={assets.rules.footerShort} width={173} height={1} alt="" />
           <div className="footer-socials flex">
@@ -35,18 +36,25 @@ export function SiteFooter() {
           <nav key={group.title} aria-label={group.title}>
             <h2>{group.title}</h2>
             <ul>
-              {group.links.map((label) => (
-                <li key={label}>
-                  <a
-                    href={
-                      anchors[label] ??
-                      `/${label.toLowerCase().replaceAll(" & ", "-").replaceAll(" / ", "-").replaceAll(" ", "-")}`
-                    }
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
+              {group.links.map((label) => {
+                const href =
+                  anchors[label] ??
+                  `/${label.toLowerCase().replaceAll(" & ", "-").replaceAll(" / ", "-").replaceAll(" ", "-")}`;
+
+                return (
+                  <li key={label}>
+                    <a
+                      href={
+                        href.startsWith("#") && href !== "#contact"
+                          ? `${sectionBaseHref}${href}`
+                          : href
+                      }
+                    >
+                      {label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
         ))}
