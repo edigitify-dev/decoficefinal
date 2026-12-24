@@ -1,0 +1,130 @@
+/* Zoom and small-screen fixes. Import after home.css. */
+@media (min-width: 768px) {
+  .about-visual {
+    height: 100%;
+  }
+  .about-intro {
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .about-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(16px, 4svh, 56px);
+  }
+  .about-description {
+    position: static;
+    font-size: clamp(16px, 2.6svh, 20px);
+    line-height: 1.4;
+  }
+  .statistics-grid {
+    position: static;
+    row-gap: clamp(12px, 3svh, 40px);
+  }
+  .statistic {
+    height: auto;
+  }
+  .statistic dd {
+    font-size: clamp(36px, min(7svh, 4.5vw), 64px);
+    line-height: 1.3;
+  }
+  .statistic > img {
+    margin-top: clamp(8px, 2svh, 24px);
+  }
+  .about-details .button-link {
+    position: static;
+    align-self: flex-start;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1365px) {
+  .footer-main {
+    height: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    padding-bottom: 40px;
+  }
+  .site-footer {
+    height: auto;
+  }
+  .footer-wordmark {
+    position: relative;
+    top: 0;
+    width: max-content;
+    margin-top: 32px;
+  }
+  .contact-tag {
+    padding: 0.3em 0.8em;
+    font-size: clamp(16px, 2.2vw, 30px);
+    line-height: 1.4;
+  }
+}
+
+/* Contact: text on the left, pills stay in their own area on the right */
+@media (min-width: 768px) {
+  .contact-section {
+    display: flex;
+    align-items: center;
+    height: auto;
+    min-height: min(920px, 100svh);
+  }
+  .contact-content {
+    width: 44%;
+    padding-block: 96px;
+  }
+  .contact-content .display-heading {
+    line-height: 1.15;
+  }
+  .contact-tags {
+    left: 52%;
+    overflow: hidden;
+  }
+  .contact-tag {
+    font-size: clamp(16px, 2.1vw, 32px);
+  }
+}
+
+/* Project cards: show all of them instead of a sideways scroll */
+@media (min-width: 768px) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 48px;
+    overflow: visible;
+  }
+  .project-picture,
+  .project-picture > img,
+  .project-rule {
+    width: 100%;
+  }
+  .project-grid h3 {
+    font-size: clamp(18px, 1.6vw, 28px);
+    line-height: 1.25;
+  }
+}
+@media (min-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .project-grid {
+    scrollbar-width: none; /* phones swipe, so no visible bar */
+  }
+}
+
+/* Testimonials: let the section grow so avatars are not cut off */
+@media (min-width: 768px) {
+  .testimonials-section {
+    height: auto;
+  }
+  .testimonial-grid {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    margin: 72px 12% 0;
+    padding-bottom: 80px;
+    gap: clamp(24px, 6vw, 100px);
+  }
+}

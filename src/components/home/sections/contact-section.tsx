@@ -66,7 +66,7 @@ export function ContactSection() {
               key={index}
               className={`contact-tag ${active ? "is-highlighted" : ""}`}
               style={{
-                left: `${(x / 1440) * 100}%`,
+                left: `${((x - 650) / 790) * 100}%`,
                 top: y,
                 fontWeight: active && label === "Interiors" ? 400 : undefined,
               }}

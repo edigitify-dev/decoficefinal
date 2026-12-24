@@ -4,6 +4,7 @@ import { siteConfig } from "@/config/site";
 import { cormorant, manrope, openSans, sora } from "./fonts";
 import "./globals.css";
 import "./home.css";
+import "./responsive.css";
 
 export const metadata: Metadata = {
   title: siteConfig.name,
