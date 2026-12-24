@@ -730,6 +730,7 @@
 }
 .consultation-row {
   position: relative;
+  isolation: isolate;
   display: flex;
   height: 140px;
   align-items: center;
@@ -738,24 +739,42 @@
   font-weight: 500;
   text-transform: uppercase;
   transition:
-    background-color var(--motion-hover) var(--motion-easing),
-    color var(--motion-hover) var(--motion-easing);
+    color 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.consultation-row::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--brand);
+  clip-path: polygon(0 0, 50% 0, 50% 16%, 100% 16%, 100% 100%, 0 100%);
+  content: "";
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .consultation-row > span {
+  position: relative;
   transition:
-    font-size var(--motion-hover) var(--motion-easing),
-    font-weight var(--motion-hover) var(--motion-easing);
+    font-size 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    font-weight 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .consultation-row > img {
   position: absolute;
+  z-index: 1;
   left: 0;
   bottom: 0;
   width: 100%;
 }
 .consultation-row:hover,
 .consultation-row:focus-visible {
-  background: var(--brand);
+  background-color: var(--brand);
   color: #eaeaea;
+  transition-delay: 0s, 500ms;
+}
+.consultation-row:hover::before,
+.consultation-row:focus-visible::before {
+  transform: scaleY(1);
 }
 .consultation-row:hover > span,
 .consultation-row:focus-visible > span {
@@ -1247,13 +1266,40 @@
 }
 .footer-wordmark-text {
   display: block;
-  mask-image: linear-gradient(to bottom, #000 38%, transparent 58%);
+  mask-image: linear-gradient(to bottom, #000 34%, #000 40%, transparent 62%);
+}
+.footer-wordmark-text > span,
+.footer-wordmark-blur > span {
+  display: inline-block;
 }
 .footer-wordmark-blur {
   position: absolute;
   inset: 0;
-  filter: blur(12px);
-  mask-image: linear-gradient(to bottom, transparent 48%, #000 73%);
+  filter: blur(7px);
+  mask-image: linear-gradient(to bottom, transparent 40%, #000 68%, #000 100%);
+  pointer-events: none;
+}
+.footer-wordmark-blur > span {
+  clip-path: inset(100% 0 0);
+  filter: blur(3px);
+  animation: footer-letter-blur-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.footer-wordmark-blur > span:nth-child(2) { animation-delay: 70ms; }
+.footer-wordmark-blur > span:nth-child(3) { animation-delay: 140ms; }
+.footer-wordmark-blur > span:nth-child(4) { animation-delay: 210ms; }
+.footer-wordmark-blur > span:nth-child(5) { animation-delay: 280ms; }
+.footer-wordmark-blur > span:nth-child(6) { animation-delay: 350ms; }
+.footer-wordmark-blur > span:nth-child(7) { animation-delay: 420ms; }
+.footer-wordmark-blur > span:nth-child(8) { animation-delay: 490ms; }
+@keyframes footer-letter-blur-rise {
+  from {
+    clip-path: inset(100% 0 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 0.3;
+  }
 }
 
 /* Enquiry dialog is isolated from the design's resting layout. */

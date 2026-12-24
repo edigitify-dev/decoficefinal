@@ -88,8 +88,16 @@ export function SiteFooter({
         </div>
       </div>
       <div className="footer-wordmark font-sora font-bold" aria-hidden="true">
-        <span className="footer-wordmark-text">DECOFICE</span>
-        <span className="footer-wordmark-blur">DECOFICE</span>
+        <span className="footer-wordmark-text">
+          {[..."DECOFICE"].map((letter, index) => (
+            <span key={`${letter}-${index}`}>{letter}</span>
+          ))}
+        </span>
+        <span className="footer-wordmark-blur" aria-hidden="true">
+          {[..."DECOFICE"].map((letter, index) => (
+            <span key={`${letter}-${index}`}>{letter}</span>
+          ))}
+        </span>
       </div>
     </footer>
   );
