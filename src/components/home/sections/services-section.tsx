@@ -1,42 +1,95 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { assets } from "@/config/assets";
 
 export function ServicesSection() {
-  const [expanded, setExpanded] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    let frame = 0;
+    const updateProgress = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const bounds = track.getBoundingClientRect();
+        const scrollDistance = Math.max(1, track.offsetHeight - window.innerHeight);
+        const nextProgress = Math.min(1, Math.max(0, -bounds.top / scrollDistance));
+        setProgress((current) => (Math.abs(current - nextProgress) < 0.004 ? current : nextProgress));
+      });
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
+
+  const words = [
+    { text: "ARCHITECTURE", className: "word-architecture", start: 0.06, end: 1 },
+    { text: "INTERIOR", className: "word-interior", start: 0.26, end: 0.46 },
+    { text: "DESIGN", className: "word-design", start: 0.43, end: 0.63 },
+    { text: "SOLUTIONS", className: "word-construction", start: 0.6, end: 0.82 },
+  ];
+
   return (
-    <section
-      id="services"
-      className={`services-section section-space relative overflow-hidden ${expanded ? "is-expanded" : ""}`}
-      aria-label="Services"
+    <div
+      ref={trackRef}
+      className="services-scroll-track section-space"
+      style={{ "--services-progress": progress } as CSSProperties}
     >
-      <button
-        type="button"
-        className="panel-trigger"
-        aria-label={expanded ? "Collapse service disciplines" : "Reveal service disciplines"}
-        aria-expanded={expanded}
-        onClick={() => setExpanded(!expanded)}
-      />
-      <div className="services-photo">
-        <Image
-          src={assets.services}
-          alt="Timber-lined architecture set in a landscaped tropical garden"
-          width={1440}
-          height={960}
-          sizes="100vw"
-        />
-        <div className="services-shade" />
-      </div>
-      <h2 className="services-title font-sora font-semibold">SERVICES</h2>
-      <div className="service-words font-sora font-bold" aria-hidden={!expanded}>
-        <span className="word-architecture">ARCHITECTURE</span>
-        <span className="word-interior">INTERIOR</span>
-        <span className="word-design">DESIGN</span>
-        <span className="word-construction">CONSTRUCTION</span>
-      </div>
-    </section>
+      <section id="services" className="services-section relative overflow-hidden" aria-label="Services">
+        <div
+          className="services-photo"
+          style={{
+            clipPath: `inset(${progress * 14}% ${progress * 12}% round 4px)`,
+          }}
+        >
+          <Image
+            src={assets.services}
+            alt="Timber-lined architecture set in a landscaped tropical garden"
+            width={1440}
+            height={960}
+            sizes="100vw"
+          />
+          <div className="services-shade" />
+        </div>
+        <h2
+          className="services-title font-sora font-semibold"
+          style={{ opacity: Math.max(0, 1 - progress * 3) }}
+        >
+          SERVICES
+        </h2>
+        <div className="service-words font-sora font-bold" aria-hidden="true">
+          {words.map(({ text, className, start, end }) => {
+            const reveal = Math.min(1, Math.max(0, (progress - start) / (end - start)));
+            return (
+              <span
+                key={text}
+                className={className}
+                style={{
+                  clipPath: `inset(0 ${100 - reveal * 100}% 0 0)`,
+                  ...(text === "ARCHITECTURE"
+                    ? { transform: `translate(-50%, ${(1 - progress) * 78}vh)` }
+                    : {}),
+                }}
+              >
+                {text}
+              </span>
+            );
+          })}
+        </div>
+        <p className="sr-only">Architecture, interior design, and construction solutions.</p>
+      </section>
+    </div>
   );
 }
 
