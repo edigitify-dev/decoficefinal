@@ -225,3 +225,41 @@ export const footerGroups = [
   },
   { title: "Explore", links: ["Projects", "Blogs"] },
 ] as const;
+
+export const testimonials = [
+  {
+    name: "Ananya M.",
+    location: "Operations Director",
+    text: "The team turned our brief into a refined office with thoughtful details, premium finishes, and a smooth handover.",
+    image:
+      "https://images.unsplash.com/photo-1773254214740-9fbc8d92688a?auto=format&fit=crop&crop=faces&w=96&h=96&q=80",
+  },
+  {
+    name: "Rohan K.",
+    location: "Founder · Technology company",
+    text: "From the reception to the meeting rooms, every space feels considered. The lighting and finish quality are excellent.",
+    image:
+      "https://images.unsplash.com/photo-1649433658557-54cf58577c68?auto=format&fit=crop&crop=faces&w=96&h=96&q=80",
+  },
+  {
+    name: "Nisha K.",
+    location: "Managing Partner · Consulting",
+    text: "Design and execution felt seamless. Our new office looks elevated and works beautifully for the entire team.",
+    image:
+      "https://images.unsplash.com/photo-1768803968211-a7f04e1effd2?auto=format&fit=crop&crop=faces&w=96&h=96&q=80",
+  },
+  {
+    name: "Arjun R.",
+    location: "Regional Director · Finance",
+    text: "We had clear updates throughout, and the final workspace reflects our brand with a genuinely premium finish.",
+    image:
+      "https://images.unsplash.com/photo-1590473159791-1d514fd3656e?auto=format&fit=crop&crop=faces&w=96&h=96&q=80",
+  },
+  {
+    name: "Kavita S.",
+    location: "People Lead · Enterprise",
+    text: "Our office feels brighter, calmer, and more functional. The team paid attention to the details we use every day.",
+    image:
+      "https://images.unsplash.com/photo-1603370928866-e15805756740?auto=format&fit=crop&crop=faces&w=96&h=96&q=80",
+  },
+] as const;

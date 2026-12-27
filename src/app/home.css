@@ -1056,13 +1056,78 @@
   left: 65.974392%;
   top: 50px;
 }
-.testimonial-grid {
+.testimonial-carousel {
+  position: relative;
+}
+.testimonial-nav {
   position: absolute;
-  top: 633px;
-  left: 14.791667%;
-  right: 14.861111%;
-  gap: 100px;
+  top: 50%;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--brand);
+  border-radius: 9999px;
+  background: var(--background);
+  color: var(--brand);
+  transform: translateY(-50%);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+.testimonial-nav:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #eaeaea;
+}
+.testimonial-nav:active {
+  transform: translateY(-50%) scale(0.95);
+}
+.testimonial-nav--prev {
+  left: -72px;
+}
+.testimonial-nav--next {
+  right: -72px;
+}
+.testimonial-grid {
+  display: flex;
+  gap: clamp(24px, 5vw, 80px);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
   font-family: var(--font-open-sans-family), sans-serif;
+}
+.testimonial-grid::-webkit-scrollbar {
+  display: none;
+}
+.testimonial-card {
+  flex: 0 0 calc((100% - 2 * clamp(24px, 5vw, 80px)) / 3);
+  scroll-snap-align: start;
+}
+.testimonial-card figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.testimonial-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-grid {
+    scroll-behavior: auto;
+  }
 }
 .rating-stars {
   position: relative;
@@ -1083,7 +1148,8 @@
 }
 .testimonial-grid figcaption {
   gap: 12px;
-  margin-top: 16px;
+  margin-top: auto;
+  padding-top: 20px;
 }
 .testimonial-grid figcaption strong {
   display: block;
@@ -2048,14 +2114,28 @@
     top: 170px;
     height: 130px;
   }
+  .testimonial-carousel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 16px;
+    margin: 48px 24px 0;
+  }
+  .testimonial-nav {
+    position: static;
+    transform: none;
+    order: 2;
+  }
+  .testimonial-nav:active {
+    transform: scale(0.95);
+  }
   .testimonial-grid {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    grid-template-columns: 1fr;
-    gap: 32px;
-    margin: 48px 48px 0;
+    width: 100%;
+    order: 1;
+    gap: 16px;
+  }
+  .testimonial-card {
+    flex: 0 0 100%;
   }
   .testimonial-grid figure {
     max-width: 360px;
