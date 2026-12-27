@@ -42,19 +42,25 @@ for (const viewport of [
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
+    const hero = page.locator(".hero-section");
     const background = page.locator(".hero-background");
+    const content = page.locator(".hero-content");
     const heading = page.locator("#hero-title");
     const offset = (selector: string) =>
       page.locator(selector).evaluate((element) => {
         const transform = getComputedStyle(element).transform;
         return transform === "none" ? 0 : new DOMMatrix(transform).m42;
       });
+    const scale = (selector: string) =>
+      page.locator(selector).evaluate((element) => {
+        const transform = getComputedStyle(element).transform;
+        return transform === "none" ? 1 : new DOMMatrix(transform).a;
+      });
 
-    await page.evaluate(() => window.scrollTo({ top: 400, behavior: "instant" }));
-    await expect.poll(() => offset("#hero-title")).toBeGreaterThan(0);
-    const headingOffset = await offset("#hero-title");
-    expect(await offset(".hero-background")).toBeGreaterThan(headingOffset);
-    expect(headingOffset).toBeLessThan(25);
+    const initialScale = await scale(".hero-background");
+    await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
+    await expect.poll(() => offset(".hero-content")).toBeLessThan(-50);
+    await expect.poll(() => offset(".hero-background")).toBeGreaterThan(0);
     const headingBox = await heading.boundingBox();
     const descriptionBox = await page.locator(".hero-description").boundingBox();
     expect(headingBox).not.toBeNull();
@@ -66,13 +72,35 @@ for (const viewport of [
       true,
     );
 
+    const heroHeight = await hero.evaluate((element) => element.getBoundingClientRect().height);
+    const stickyStart = Math.max(0, heroHeight - viewport.height);
+    await page.evaluate(
+      (top) => window.scrollTo({ top, behavior: "instant" }),
+      stickyStart + viewport.height * 0.35,
+    );
+    await expect.poll(() => scale(".hero-background")).toBeGreaterThan(initialScale + 0.03);
+    const heroBottom = await hero.evaluate((element) =>
+      Math.round(element.getBoundingClientRect().bottom),
+    );
+    expect(heroBottom).toBe(viewport.height);
+
+    await page.evaluate(
+      (top) => window.scrollTo({ top, behavior: "instant" }),
+      stickyStart + viewport.height * 0.65,
+    );
+    const { aboutTop, currentHeroBottom } = await page.evaluate(() => ({
+      aboutTop: document.querySelector(".about-scroll-track")!.getBoundingClientRect().top,
+      currentHeroBottom: document.querySelector(".hero-section")!.getBoundingClientRect().bottom,
+    }));
+    expect(aboutTop).toBeGreaterThanOrEqual(Math.floor(currentHeroBottom));
+
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(background).toHaveCSS("transform", "none");
-    await expect(heading).toHaveCSS("transform", "none");
+    await expect(content).toHaveCSS("transform", "none");
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    await expect.poll(() => offset("#hero-title")).toBeGreaterThan(0);
+    await expect.poll(() => offset(".hero-content")).toBeLessThan(-50);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-    await expect.poll(() => offset("#hero-title")).toBe(0);
+    await expect.poll(() => offset(".hero-content")).toBe(0);
     await expect.poll(() => offset(".hero-background")).toBe(0);
   });
 }
