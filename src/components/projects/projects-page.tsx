@@ -13,8 +13,8 @@ import {
   type ProjectCategory,
 } from "@/data/projects";
 
-export function ProjectsPage() {
-  const [category, setCategory] = useState<ProjectCategory>("All");
+export function ProjectsPage({ initialCategory = "All" }: { initialCategory?: ProjectCategory }) {
+  const [category, setCategory] = useState<ProjectCategory>(initialCategory);
   const [projectType, setProjectType] = useState("All Types");
 
   const categoryProjects = projectPreviews.filter(

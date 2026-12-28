@@ -8,6 +8,11 @@ import { navigation } from "@/data/home";
 import { ButtonLink } from "@/components/ui/button-link";
 
 type SiteHeaderProps = {
+  navigationItems?: readonly {
+    label: string;
+    href: string;
+    links?: readonly { label: string; href: string }[];
+  }[];
   sectionBaseHref?: "" | "/";
   activeHref?: string;
   appearance?: "home" | "about" | "light";
@@ -15,6 +20,7 @@ type SiteHeaderProps = {
 };
 
 export function SiteHeader({
+  navigationItems = navigation,
   sectionBaseHref = "",
   activeHref,
   appearance = "home",
@@ -61,27 +67,46 @@ export function SiteHeader({
             : `main-navigation ${menuOpen ? "is-open" : ""}`
         }
       >
-        {navigation.map((item) => (
-          <Link
-            key={item.label}
-            href={
-              item.href === "#contact"
-                ? contactHref
-                : item.href.startsWith("#")
-                  ? `${sectionBaseHref}${item.href}`
-                  : item.href
-            }
-            aria-current={activeHref === item.href ? "page" : undefined}
-            className={
-              usesTailwind
-                ? `py-3.5 transition-opacity hover:opacity-70 ${isLight ? "sm:py-0" : "md:py-0"}`
-                : undefined
-            }
-            onClick={() => setMenuOpen(false)}
-          >
-            {item.label}
-          </Link>
-        ))}
+        {navigationItems.map((item) =>
+          item.links ? (
+            <details key={item.label} className="relative">
+              <summary className="flex items-center gap-2 py-3.5 md:py-0">
+                {item.label}
+                <span
+                  aria-hidden="true"
+                  className="size-[0.5em] -translate-y-1/4 rotate-45 border-r border-b"
+                />
+              </summary>
+              <div className="grid min-w-max gap-3 rounded-lg bg-ink p-4 text-paper md:absolute md:top-full md:mt-2">
+                {item.links.map((link) => (
+                  <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </details>
+          ) : (
+            <Link
+              key={item.label}
+              href={
+                item.href === "#contact"
+                  ? contactHref
+                  : item.href.startsWith("#")
+                    ? `${sectionBaseHref}${item.href}`
+                    : item.href
+              }
+              aria-current={activeHref === item.href ? "page" : undefined}
+              className={
+                usesTailwind
+                  ? `py-3.5 transition-opacity hover:opacity-70 ${isLight ? "sm:py-0" : "md:py-0"}`
+                  : undefined
+              }
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ),
+        )}
       </nav>
       {usesTailwind ? (
         <Link
