@@ -4,13 +4,15 @@ import Image from "next/image";
 import { useState, type KeyboardEvent } from "react";
 import type { ProjectPhoto } from "@/data/project-details";
 
-export function ProjectGallery({
-  title,
-  photos,
-}: {
-  title: string;
-  photos: readonly ProjectPhoto[];
-}) {
+type FeaturedPhoto = ProjectPhoto & { title: string; description: string };
+type ProjectGalleryProps = { title: string } & (
+  | { layout?: "project"; photos: readonly ProjectPhoto[] }
+  | { layout: "feature"; photos: readonly FeaturedPhoto[] }
+);
+
+export function ProjectGallery(props: ProjectGalleryProps) {
+  const { title, photos } = props;
+  const features = props.layout === "feature" ? props.photos : null;
   const [activeIndex, setActiveIndex] = useState(0);
   const lastIndex = photos.length - 1;
 
@@ -40,9 +42,34 @@ export function ProjectGallery({
       aria-roledescription="carousel"
       aria-label={`${title} photo gallery`}
       onKeyDown={handleKeyDown}
-      className="mt-6 min-w-0 sm:mt-[1.388889vw]"
+      className={features ? "mt-4 min-w-0 md:mt-[3.055556vw]" : "mt-6 min-w-0 sm:mt-[1.388889vw]"}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#d8dad6] sm:aspect-[1248/648]">
+      {features && (
+        <div
+          role="group"
+          aria-label="Choose a feature"
+          className="content-container mb-5 flex flex-wrap gap-2 md:mb-[2.777778vw] md:gap-[0.694444vw]"
+        >
+          {features.map((feature, index) => (
+            <button
+              key={feature.title}
+              type="button"
+              aria-pressed={activeIndex === index}
+              onClick={() => showPhoto(index)}
+              className="rounded-full bg-white px-3 py-2 text-xs leading-none transition-colors hover:bg-white/60 aria-pressed:bg-ink aria-pressed:text-paper md:px-[1.388889vw] md:py-[0.833333vw] md:text-[1.111111vw]"
+            >
+              {feature.title}
+            </button>
+          ))}
+        </div>
+      )}
+      <div
+        className={
+          features
+            ? "relative min-h-[350px] overflow-hidden bg-[#d8dad6] md:aspect-[1440/684] md:min-h-0"
+            : "relative aspect-[4/3] overflow-hidden bg-[#d8dad6] sm:aspect-[1248/648]"
+        }
+      >
         {photos.map((photo, index) => (
           <div
             key={photo.alt}
@@ -50,22 +77,39 @@ export function ProjectGallery({
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${photos.length}`}
             aria-hidden={index !== activeIndex}
-            className={`absolute inset-0 bg-[#d8dad6] transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${index === activeIndex ? "opacity-100" : "pointer-events-none opacity-0"}`}
+            className={`absolute inset-0 transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${features ? "bg-gradient-to-br from-[#aeb8ac] to-[#657265]" : "bg-[#d8dad6]"} ${index === activeIndex ? "opacity-100" : "pointer-events-none opacity-0"}`}
           >
             {photo.src && (
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                preload={index === 0}
+                preload={!features && index === 0}
                 className={`${photo.fit === "contain" ? "object-contain" : "object-cover"} object-center`}
-                sizes="(max-width: 639px) calc(100vw - 48px), 86.666667vw"
+                sizes={features ? "100vw" : "(max-width: 639px) calc(100vw - 48px), 86.666667vw"}
               />
             )}
           </div>
         ))}
 
-        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/50 to-transparent px-4 pt-8 pb-3 text-paper sm:px-[1.111111vw] sm:pt-[4.166667vw] sm:pb-[1.111111vw]">
+        {features && (
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-(--gutter) pt-20 pb-[72px] text-paper md:pt-[15.277778vw] md:pb-[8.333333vw]"
+            aria-live="polite"
+          >
+            <div className="grid gap-2 md:grid-cols-[minmax(0,1fr)_36.666667vw] md:items-end md:gap-[3.333333vw]">
+              <h3 className="font-cormorant text-[32px] leading-none font-bold md:text-[4.444444vw]">
+                {features[activeIndex].title}
+              </h3>
+              <p className="max-w-[420px] text-sm leading-[1.25] md:max-w-none md:text-[1.388889vw]">
+                {features[activeIndex].description}
+              </p>
+            </div>
+          </div>
+        )}
+        <div
+          className={`absolute inset-x-0 bottom-0 flex items-center justify-between text-paper ${features ? "px-(--gutter) pb-4 md:pb-[2.5vw]" : "bg-gradient-to-t from-black/50 to-transparent px-4 pt-8 pb-3 sm:px-[1.111111vw] sm:pt-[4.166667vw] sm:pb-[1.111111vw]"}`}
+        >
           <p
             role="status"
             aria-live="polite"
@@ -123,7 +167,7 @@ export function ProjectGallery({
         </div>
       </div>
 
-      {photos.length > 1 && (
+      {!features && photos.length > 1 && (
         <div
           role="group"
           aria-label="Choose a project photo"

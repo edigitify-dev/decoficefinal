@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import { ContactSection } from "@/components/home/sections/contact-section";
+import { FaqSection } from "@/components/home/sections/faq-section";
+import { TestimonialsSection } from "@/components/home/sections/testimonials-section";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ButtonLink } from "@/components/ui/button-link";
+import { InternationalDeliverySections } from "./international-delivery-sections";
 import { InternationalOverview } from "./international-overview";
 import { InternationalStudioSection } from "./international-studio-section";
 import styles from "./international.module.css";
@@ -107,7 +111,11 @@ export default function InternationalPage() {
             ))}
           </div>
         </section>
-            <InternationalStudioSection />
+        <InternationalStudioSection />
+        <InternationalDeliverySections />
+        <TestimonialsSection />
+        <FaqSection />
+        <ContactSection />
       </main>
       <SiteFooter sectionBaseHref="/" contactHref="/contact-us#meeting" />
     </div>

@@ -1,0 +1,491 @@
+.delivery {
+  --delivery-title: 4.7222vw;
+  --delivery-copy: 1.3889vw;
+  --delivery-accent: var(--brand);
+}
+
+.delivery h2 {
+  font-size: var(--delivery-title);
+  font-weight: 700;
+  line-height: 1.08;
+  -webkit-text-stroke: 0.012em currentColor;
+}
+
+.scope {
+  display: grid;
+  min-height: 45.9259vw;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  padding: 8.1481vw var(--page-inset) 7.6389vw;
+}
+
+.scopeIntro {
+  max-width: 35.4167vw;
+}
+
+.scopeIntro h2 {
+  line-height: 1.18;
+}
+
+.scopeIntro p,
+.workHeading p,
+.buildHeading p {
+  font-size: var(--delivery-copy);
+  line-height: 1.2;
+}
+
+.scopeIntro p {
+  margin-top: 2.7778vw;
+}
+
+.scopeStages {
+  display: grid;
+  gap: 1.3889vw;
+}
+
+.stageToggle {
+  display: flex;
+  width: fit-content;
+  align-items: baseline;
+  gap: 1.3889vw;
+  font-size: 1.8056vw;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: left;
+  color: #686868;
+  transition: color 250ms ease;
+}
+
+.stageToggle[aria-expanded="true"],
+.stageToggle:hover,
+.stageToggle:focus-visible {
+  color: var(--foreground);
+}
+
+.stageNumber {
+  width: 2.7778vw;
+  flex: none;
+  font-size: 2.5vw;
+  font-variant-numeric: tabular-nums;
+}
+
+.stagePanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 320ms ease,
+    opacity 250ms ease;
+}
+
+.stagePanel[data-expanded="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.stagePanelBody {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.stagePanelBody ul {
+  margin-top: 0.9722vw;
+  font-size: 1.1806vw;
+  line-height: 1.4;
+}
+
+.workTrack {
+  --work-height: 49.0741vw;
+  color: var(--background);
+  background: #111;
+}
+
+.workTrack::after {
+  display: block;
+  height: calc(var(--steps) * 34svh);
+  content: "";
+}
+
+.workPanel {
+  position: sticky;
+  top: min(0px, 100dvh - var(--work-height));
+  display: flex;
+  min-height: max(100dvh, var(--work-height));
+  flex-direction: column;
+  justify-content: center;
+  padding: 6.1111vw var(--page-inset);
+  background: radial-gradient(
+    ellipse 58% 100% at center bottom,
+    #237f4e 0%,
+    #207146 12%,
+    #1b5f3c 23%,
+    #144e31 38%,
+    #09351e 57%,
+    #0e2619 71%,
+    #101613 87%,
+    #111 100%
+  );
+}
+
+.workHeading,
+.buildHeading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25.8333vw;
+  align-items: start;
+  gap: 3.3333vw;
+}
+
+.workHeading p {
+  max-width: 22.9167vw;
+}
+
+.workTimeline {
+  margin-top: 4.8611vw;
+  margin-right: 5vw;
+}
+
+.workSteps {
+  display: grid;
+  grid-template-columns: repeat(calc(var(--steps) - 1), minmax(0, 1fr)) 0;
+}
+
+.workSteps button {
+  display: block;
+  width: 6vw;
+  min-height: 2vw;
+  transform: translateX(-50%);
+  color: var(--background);
+  font-size: 1.0417vw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.workSteps button:hover,
+.workSteps button:focus-visible {
+  color: #86e5af;
+}
+
+.workRuler {
+  display: flex;
+  justify-content: space-between;
+  height: 5.9722vw;
+  margin-top: 0.8333vw;
+}
+
+.workRuler span {
+  width: 1px;
+  height: 50%;
+  background: #25975b38;
+}
+
+.workRuler [data-major] {
+  height: 100%;
+  background: #25975b44;
+}
+
+.workRuler [data-active] {
+  background: var(--delivery-accent);
+}
+
+.workCopy {
+  position: relative;
+  left: calc(var(--active-step) * 100% / (var(--steps) - 1));
+  width: 12.5vw;
+  min-height: 8.3333vw;
+  margin-top: 0.9722vw;
+  transform: translateX(-1.8056vw);
+}
+
+.workCopy h3 {
+  font-size: 1.1806vw;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.workCopy p {
+  margin-top: 0.8333vw;
+  font-size: 1.0417vw;
+  line-height: 1.2;
+}
+
+.build {
+  padding: 5.8333vw var(--page-inset) 3.3333vw;
+}
+
+.buildHeading {
+  grid-template-columns: minmax(0, 1fr) 32.7778vw;
+}
+
+.roles {
+  display: grid;
+  min-height: 13.125vw;
+  grid-template-columns: 32% repeat(2, minmax(0, 1fr));
+  margin-top: 4.3056vw;
+  border-top: 1px solid #25975b66;
+}
+
+.roles li {
+  padding: 2.0833vw 1.6667vw 0.5556vw 0;
+}
+
+.roles li + li {
+  padding-right: 0;
+  padding-left: 1.6667vw;
+  border-left: 1px solid #25975b33;
+}
+
+.roleIcon {
+  display: block;
+  width: 3.4722vw;
+  height: 3.4722vw;
+  background: var(--delivery-accent);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.roles h3 {
+  margin-top: 1.6667vw;
+  color: #187542;
+  font-size: var(--delivery-copy);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.roles p {
+  margin-top: 0.6944vw;
+  font-size: 1.1806vw;
+  line-height: 1.25;
+}
+
+.approvals {
+  margin-top: 2.9167vw;
+  padding: 2.7778vw;
+  border-radius: 1.6667vw;
+  color: var(--background);
+  background: var(--foreground);
+}
+
+.approvals h3 {
+  font-size: var(--delivery-copy);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.approvalTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6944vw;
+  margin-top: 1.8056vw;
+}
+
+.approvalTabs button {
+  min-height: 1.9444vw;
+  padding-inline: 0.8333vw;
+  border: 1px solid #ffffff45;
+  border-radius: 999px;
+  font-size: 1.0417vw;
+  line-height: 1.15;
+}
+
+.approvalTabs button[aria-selected="true"] {
+  border-color: var(--background);
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.approvalDetails {
+  margin-top: 1.8056vw;
+  padding-top: 1.1111vw;
+  border-top: 1px solid #25975b66;
+  font-size: 1.1806vw;
+  line-height: 1.2;
+}
+
+.approvalDetails dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 41%;
+  gap: 4.1667vw;
+}
+
+.approvalDetails dt {
+  color: #60bd88;
+  font-weight: 700;
+}
+
+.approvalDetails dd {
+  max-width: 31.25vw;
+  margin-top: 0.9722vw;
+}
+
+@media (max-width: 767px) {
+  .delivery {
+    --delivery-title: clamp(30px, 8vw, 47px);
+    --delivery-copy: 15px;
+  }
+
+  .scope,
+  .workHeading,
+  .buildHeading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .scope,
+  .build {
+    padding-block: 52px;
+  }
+
+  .scope {
+    gap: 30px;
+  }
+
+  .scopeIntro,
+  .workHeading p {
+    max-width: 34rem;
+  }
+
+  .scopeIntro p {
+    margin-top: 18px;
+  }
+
+  .scopeStages {
+    gap: 12px;
+  }
+
+  .stageToggle {
+    min-height: 32px;
+    gap: 12px;
+    font-size: 17px;
+  }
+
+  .stageNumber {
+    width: 28px;
+    font-size: 23px;
+  }
+
+  .stagePanelBody ul {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+
+  .workTrack {
+    --work-height: 430px;
+  }
+
+  .workPanel {
+    padding-block: 42px;
+  }
+
+  .workTimeline {
+    margin: 26px 0 0;
+  }
+
+  .workSteps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px 8px;
+  }
+
+  .workSteps button {
+    width: 100%;
+    min-height: 36px;
+    transform: none;
+    border-bottom: 1px solid #25975b80;
+    font-size: 12px;
+  }
+
+  .workSteps button[aria-current="step"] {
+    border-color: #86e5af;
+    color: #86e5af;
+  }
+
+  .workRuler {
+    display: none;
+  }
+
+  .workCopy {
+    left: 0;
+    width: auto;
+    min-height: 93px;
+    margin-top: 18px;
+    transform: none;
+  }
+
+  .workCopy h3 {
+    font-size: 16px;
+  }
+
+  .workCopy p {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .roles {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 26px;
+  }
+
+  .roles li,
+  .roles li + li {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: start;
+    gap: 5px 12px;
+    padding: 15px 0;
+    border-left: 0;
+  }
+
+  .roles li + li {
+    border-top: 1px solid #25975b33;
+  }
+
+  .roleIcon {
+    width: 28px;
+    height: 28px;
+    grid-row: span 2;
+  }
+
+  .roles h3,
+  .roles p {
+    margin-top: 0;
+  }
+
+  .roles p {
+    font-size: 13px;
+  }
+
+  .approvals {
+    margin-top: 18px;
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .approvalTabs {
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .approvalTabs button {
+    min-height: 30px;
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+
+  .approvalDetails {
+    margin-top: 14px;
+    padding-top: 14px;
+    font-size: 13px;
+  }
+
+  .approvalDetails dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .approvalDetails dd {
+    max-width: 100%;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+}

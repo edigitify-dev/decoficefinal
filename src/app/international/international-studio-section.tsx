@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import styles from "./international.module.css";
 
@@ -63,66 +64,89 @@ const studioModes = {
 } as const;
 
 type StudioMode = keyof typeof studioModes;
+const modes = Object.keys(studioModes) as StudioMode[];
 
 export function InternationalStudioSection() {
   const [activeMode, setActiveMode] = useState<StudioMode>("homes");
-  const activeStudio = studioModes[activeMode];
 
   return (
-    <section className={styles.studio} aria-labelledby="studio-title">
-      <div
-        key={activeMode}
-        className={styles.studioBackground}
-        style={{ backgroundImage: `url("${activeStudio.image}")` }}
-        aria-hidden="true"
-      />
-      <div className={styles.studioShade} aria-hidden="true" />
-      <div className={styles.studioCopy} key={`${activeMode}-copy`}>
-        <h2 id="studio-title">Two Worlds, One Studio</h2>
-        <div className={styles.studioTabs} role="tablist" aria-label="Choose a project type">
-          {(Object.keys(studioModes) as StudioMode[]).map((mode) => (
-            <button
-              key={mode}
-              id={`studio-tab-${mode}`}
-              type="button"
-              role="tab"
-              aria-selected={activeMode === mode}
-              aria-controls="studio-panel"
-              tabIndex={activeMode === mode ? 0 : -1}
-              className={activeMode === mode ? styles.studioTabActive : styles.studioTab}
-              onClick={() => setActiveMode(mode)}
-              onKeyDown={(event) => {
-                if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-                  const nextMode = activeMode === "homes" ? "hospitality" : "homes";
-                  setActiveMode(nextMode);
-                  document.getElementById(`studio-tab-${nextMode}`)?.focus();
-                }
-              }}
-            >
-              {studioModes[mode].label}
-            </button>
-          ))}
-        </div>
-        <div
-          id="studio-panel"
-          role="tabpanel"
-          aria-labelledby={`studio-tab-${activeMode}`}
-          className={styles.studioDetails}
-        >
-          <h3>{activeStudio.title}</h3>
-          <p>{activeStudio.description}</p>
-        </div>
-      </div>
-      <div className={styles.studioFeatures}>
-        {activeStudio.features.map((feature) => (
-          <article
-            key={feature.title}
-            className={`${styles.studioFeature} ${"wide" in feature && feature.wide ? styles.studioFeatureWide : ""}`}
-          >
-            <h3>{feature.title}</h3>
-            <p>{feature.description}</p>
-          </article>
+    <section className={styles.studio} data-mode={activeMode} aria-labelledby="studio-title">
+      <div className={styles.studioBackground} aria-hidden="true">
+        {modes.map((mode) => (
+          <Image
+            key={mode}
+            data-mode={mode}
+            src={studioModes[mode].image}
+            alt=""
+            fill
+            sizes="100vw"
+          />
         ))}
+      </div>
+      <h2 id="studio-title" className={styles.studioTitle}>
+        Two Worlds, One
+        <br />
+        Studio
+      </h2>
+      <div className={styles.studioTabs} role="tablist" aria-label="Choose a project type">
+        {modes.map((mode) => (
+          <button
+            key={mode}
+            id={`studio-tab-${mode}`}
+            type="button"
+            role="tab"
+            aria-selected={activeMode === mode}
+            aria-controls={`studio-panel-${mode}`}
+            tabIndex={activeMode === mode ? 0 : -1}
+            className={styles.studioTab}
+            onClick={() => setActiveMode(mode)}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                event.preventDefault();
+                const nextMode = mode === "homes" ? "hospitality" : "homes";
+                setActiveMode(nextMode);
+                document.getElementById(`studio-tab-${nextMode}`)?.focus();
+              }
+            }}
+          >
+            {studioModes[mode].label}
+          </button>
+        ))}
+      </div>
+      <div className={styles.studioPanels}>
+        {modes.map((mode) => {
+          const studio = studioModes[mode];
+          const isActive = mode === activeMode;
+
+          return (
+            <div
+              key={mode}
+              id={`studio-panel-${mode}`}
+              role="tabpanel"
+              aria-labelledby={`studio-tab-${mode}`}
+              tabIndex={isActive ? 0 : -1}
+              inert={!isActive}
+              className={styles.studioPanel}
+            >
+              <div className={styles.studioDetails}>
+                <h3>{studio.title}</h3>
+                <p>{studio.description}</p>
+              </div>
+              <div className={styles.studioFeatures}>
+                {studio.features.map((feature) => (
+                  <article
+                    key={feature.title}
+                    className={styles.studioFeature}
+                    data-wide={("wide" in feature && feature.wide) || undefined}
+                  >
+                    <h4>{feature.title}</h4>
+                    <p>{feature.description}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

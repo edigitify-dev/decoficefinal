@@ -1,10 +1,29 @@
 "use client";
 
 import Image from "next/image";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { assets } from "@/config/assets";
 
-export function ServicesSection() {
+const homeServicesImage = {
+  src: assets.services,
+  alt: "Timber-lined architecture set in a landscaped tropical garden",
+};
+
+type ServicesSectionProps = {
+  heading?: ReactNode;
+  label?: string;
+  image?: { src: string; alt: string } | null;
+  description?: string;
+  className?: string;
+};
+
+export function ServicesSection({
+  heading = "SERVICES",
+  label = "Services",
+  image = homeServicesImage,
+  description = "Architecture, interior design, and construction solutions.",
+  className = "",
+}: ServicesSectionProps = {}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
 
@@ -19,7 +38,9 @@ export function ServicesSection() {
         const bounds = track.getBoundingClientRect();
         const scrollDistance = Math.max(1, track.offsetHeight - window.innerHeight);
         const nextProgress = Math.min(1, Math.max(0, -bounds.top / scrollDistance));
-        setProgress((current) => (Math.abs(current - nextProgress) < 0.004 ? current : nextProgress));
+        setProgress((current) =>
+          Math.abs(current - nextProgress) < 0.004 ? current : nextProgress,
+        );
       });
     };
 
@@ -43,30 +64,30 @@ export function ServicesSection() {
   return (
     <div
       ref={trackRef}
-      className="services-scroll-track section-space"
+      className={`services-scroll-track section-space ${className}`}
       style={{ "--services-progress": progress } as CSSProperties}
     >
-      <section id="services" className="services-section relative overflow-hidden" aria-label="Services">
+      <section
+        id="services"
+        className="services-section relative overflow-hidden"
+        aria-label={label}
+      >
         <div
           className="services-photo"
           style={{
             clipPath: `inset(${progress * 14}% ${progress * 12}% round 4px)`,
           }}
         >
-          <Image
-            src={assets.services}
-            alt="Timber-lined architecture set in a landscaped tropical garden"
-            width={1440}
-            height={960}
-            sizes="100vw"
-          />
+          {image && (
+            <Image src={image.src} alt={image.alt} width={1440} height={960} sizes="100vw" />
+          )}
           <div className="services-shade" />
         </div>
         <h2
           className="services-title font-sora font-semibold"
           style={{ opacity: Math.max(0, 1 - progress * 3) }}
         >
-          SERVICES
+          {heading}
         </h2>
         <div className="service-words font-sora font-bold" aria-hidden="true">
           {words.map(({ text, className, start, end }) => {
@@ -87,7 +108,7 @@ export function ServicesSection() {
             );
           })}
         </div>
-        <p className="sr-only">Architecture, interior design, and construction solutions.</p>
+        <p className="sr-only">{description}</p>
       </section>
     </div>
   );

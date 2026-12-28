@@ -122,10 +122,13 @@ export function DesignStylesSection() {
   );
 }
 
-export function PartnersSection() {
+export function PartnersSection({
+  className = "",
+  description = "Every Decofice home draws on a wider circle. We collaborate with architects, developers, local artists, master craftsmen and liaison partners across India, so each project carries regional knowledge, honest craft and the right local hands.",
+}: { className?: string; description?: string } = {}) {
   return (
     <section
-      className="partners-section content-container section-space"
+      className={`partners-section content-container section-space ${className}`}
       aria-labelledby="partners-title"
     >
       <div className="section-heading grid">
@@ -134,11 +137,7 @@ export function PartnersSection() {
           <br />
           across states.
         </h2>
-        <p>
-          Every Decofice home draws on a wider circle. We collaborate with architects, developers,
-          local artists, master craftsmen and liaison partners across India, so each project carries
-          regional knowledge, honest craft and the right local hands.
-        </p>
+        <p>{description}</p>
       </div>
       <div className="partner-grid grid grid-cols-5">
         {partners.map((partner, index) => (
