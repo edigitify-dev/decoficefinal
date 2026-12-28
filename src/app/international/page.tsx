@@ -59,7 +59,7 @@ export default function InternationalPage() {
       </a>
       <SiteHeader
         navigationItems={navigation}
-        appearance="about"
+        appearance="international"
         sectionBaseHref="/"
         contactHref="/contact-us"
       />

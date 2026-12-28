@@ -15,7 +15,7 @@ type SiteHeaderProps = {
   }[];
   sectionBaseHref?: "" | "/";
   activeHref?: string;
-  appearance?: "home" | "about" | "light";
+  appearance?: "home" | "about" | "light" | "international";
   contactHref?: string;
 };
 
@@ -41,7 +41,7 @@ export function SiteHeader({
       }
     >
       <Link
-        href="/"
+        href="/#main-content"
         aria-label="Decofice home"
         className={
           usesTailwind ? "shrink-0 md:[&_img]:h-auto md:[&_img]:w-[2.708333vw]" : "header-logo"
@@ -61,7 +61,9 @@ export function SiteHeader({
         aria-label="Main navigation"
         className={
           usesTailwind
-            ? isLight
+            ? appearance === "international"
+              ? `international-navigation ${menuOpen ? "is-open" : ""}`
+              : isLight
               ? `absolute inset-x-4 top-20 rounded-xl border border-ink/15 bg-paper p-6 font-open-sans text-base leading-[1.375] sm:static sm:flex sm:items-center sm:gap-[2.5vw] sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-[1.111111vw] ${menuOpen ? "grid" : "hidden"}`
               : `absolute inset-x-4 top-20 rounded-xl border border-white/15 bg-ink/95 p-6 font-open-sans text-base leading-[1.375] md:static md:flex md:items-center md:gap-[2.5vw] md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-[1.111111vw] ${menuOpen ? "grid" : "hidden"}`
             : `main-navigation ${menuOpen ? "is-open" : ""}`
