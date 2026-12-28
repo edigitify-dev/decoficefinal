@@ -8,7 +8,7 @@ const anchors: Record<string, string> = {
   Commercial: "#disciplines",
   "Resorts & Hotels": "#disciplines",
   "Weekend Homes": "#projects",
-  "For NRIs": "#locations",
+  "For NRIs": "/nri",
   International: "/international",
   "About Us": "/about-us",
   "Contact Us": "#contact",

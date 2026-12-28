@@ -28,7 +28,6 @@
 }
 
 .scopeIntro p,
-.workHeading p,
 .buildHeading p {
   font-size: var(--delivery-copy);
   line-height: 1.2;
@@ -94,125 +93,14 @@
   line-height: 1.4;
 }
 
-.workTrack {
-  --work-height: 49.0741vw;
-  color: var(--background);
-  background: #111;
-}
-
-.workTrack::after {
-  display: block;
-  height: calc(var(--steps) * 34svh);
-  content: "";
-}
-
-.workPanel {
-  position: sticky;
-  top: min(0px, 100dvh - var(--work-height));
-  display: flex;
-  min-height: max(100dvh, var(--work-height));
-  flex-direction: column;
-  justify-content: center;
-  padding: 6.1111vw var(--page-inset);
-  background: radial-gradient(
-    ellipse 58% 100% at center bottom,
-    #237f4e 0%,
-    #207146 12%,
-    #1b5f3c 23%,
-    #144e31 38%,
-    #09351e 57%,
-    #0e2619 71%,
-    #101613 87%,
-    #111 100%
-  );
-}
-
-.workHeading,
-.buildHeading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 25.8333vw;
-  align-items: start;
-  gap: 3.3333vw;
-}
-
-.workHeading p {
-  max-width: 22.9167vw;
-}
-
-.workTimeline {
-  margin-top: 4.8611vw;
-  margin-right: 5vw;
-}
-
-.workSteps {
-  display: grid;
-  grid-template-columns: repeat(calc(var(--steps) - 1), minmax(0, 1fr)) 0;
-}
-
-.workSteps button {
-  display: block;
-  width: 6vw;
-  min-height: 2vw;
-  transform: translateX(-50%);
-  color: var(--background);
-  font-size: 1.0417vw;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.workSteps button:hover,
-.workSteps button:focus-visible {
-  color: #86e5af;
-}
-
-.workRuler {
-  display: flex;
-  justify-content: space-between;
-  height: 5.9722vw;
-  margin-top: 0.8333vw;
-}
-
-.workRuler span {
-  width: 1px;
-  height: 50%;
-  background: #25975b38;
-}
-
-.workRuler [data-major] {
-  height: 100%;
-  background: #25975b44;
-}
-
-.workRuler [data-active] {
-  background: var(--delivery-accent);
-}
-
-.workCopy {
-  position: relative;
-  left: calc(var(--active-step) * 100% / (var(--steps) - 1));
-  width: 12.5vw;
-  min-height: 8.3333vw;
-  margin-top: 0.9722vw;
-  transform: translateX(-1.8056vw);
-}
-
-.workCopy h3 {
-  font-size: 1.1806vw;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.workCopy p {
-  margin-top: 0.8333vw;
-  font-size: 1.0417vw;
-  line-height: 1.2;
-}
-
 .build {
   padding: 5.8333vw var(--page-inset) 3.3333vw;
 }
 
 .buildHeading {
+  display: grid;
+  align-items: start;
+  gap: 3.3333vw;
   grid-template-columns: minmax(0, 1fr) 32.7778vw;
 }
 
@@ -325,7 +213,6 @@
   }
 
   .scope,
-  .workHeading,
   .buildHeading {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
@@ -340,8 +227,7 @@
     gap: 30px;
   }
 
-  .scopeIntro,
-  .workHeading p {
+  .scopeIntro {
     max-width: 34rem;
   }
 
@@ -367,58 +253,6 @@
   .stagePanelBody ul {
     margin-top: 6px;
     font-size: 13px;
-  }
-
-  .workTrack {
-    --work-height: 430px;
-  }
-
-  .workPanel {
-    padding-block: 42px;
-  }
-
-  .workTimeline {
-    margin: 26px 0 0;
-  }
-
-  .workSteps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px 8px;
-  }
-
-  .workSteps button {
-    width: 100%;
-    min-height: 36px;
-    transform: none;
-    border-bottom: 1px solid #25975b80;
-    font-size: 12px;
-  }
-
-  .workSteps button[aria-current="step"] {
-    border-color: #86e5af;
-    color: #86e5af;
-  }
-
-  .workRuler {
-    display: none;
-  }
-
-  .workCopy {
-    left: 0;
-    width: auto;
-    min-height: 93px;
-    margin-top: 18px;
-    transform: none;
-  }
-
-  .workCopy h3 {
-    font-size: 16px;
-  }
-
-  .workCopy p {
-    margin-top: 6px;
-    font-size: 14px;
-    line-height: 1.4;
   }
 
   .roles {
