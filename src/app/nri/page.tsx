@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ContactSection } from "@/components/home/sections/contact-section";
+import { FaqSection } from "@/components/home/sections/faq-section";
+import { PartnersSection } from "@/components/home/sections/project-sections";
+import { TestimonialsSection } from "@/components/home/sections/testimonials-section";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ButtonLink } from "@/components/ui/button-link";
 import { WorkTimeline } from "@/components/ui/work-timeline";
 import { statistics } from "@/data/home";
+import { farmhouseImages } from "../farmhouse/farmhouse-images";
+import { FarmhouseLocations } from "../farmhouse/farmhouse-locations";
+import { FarmhouseServices } from "../farmhouse/farmhouse-services";
+import farmhouseStyles from "../farmhouse/farmhouse.module.css";
 import { nriImages } from "./nri-images";
 import { NriOverview } from "./nri-overview";
+import { NriProjectManagement, NriSiteSurveillance } from "./nri-project-oversight";
 import { NriWeeklyUpdates } from "./nri-weekly-updates";
 import styles from "./nri.module.css";
 
@@ -204,6 +213,20 @@ export default function NriPage() {
         </section>
 
         <NriWeeklyUpdates />
+        <NriSiteSurveillance />
+        <NriProjectManagement />
+
+        <div className={farmhouseStyles.page}>
+          <FarmhouseServices />
+          <FarmhouseLocations image={farmhouseImages.locations} />
+          <PartnersSection
+            className={farmhouseStyles.partners}
+            description="We collaborate with architects, developers, local artists, master craftsmen and liaison partners across India, bringing regional knowledge and honest craft to every project."
+          />
+        </div>
+        <TestimonialsSection />
+        <FaqSection />
+        <ContactSection />
       </main>
       <SiteFooter sectionBaseHref="/" contactHref="/contact-us" />
     </div>
