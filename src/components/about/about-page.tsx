@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ContactSection } from "@/components/home/sections/contact-section";
 import { ArrowUp } from "@/components/ui/button-link";
@@ -26,12 +25,6 @@ type AboutPageProps = {
 export function AboutPage({ heroImage, storyImage, promiseImage, growthImage }: AboutPageProps) {
   return (
     <div className="bg-paper">
-      <a
-        className="fixed top-3 left-3 z-50 -translate-y-[180%] bg-paper px-5 py-3 text-ink focus:translate-y-0"
-        href="#main-content"
-      >
-        Skip to content
-      </a>
       <main id="main-content">
         <section
           className="relative isolate h-[90svh] min-h-[680px] text-paper md:h-[63.888889vw] md:min-h-[600px]"
@@ -53,7 +46,6 @@ export function AboutPage({ heroImage, storyImage, promiseImage, growthImage }: 
             )}
             <div className="absolute inset-0 bg-[linear-gradient(180deg,#0008,#0000_80%)]" />
           </div>
-          <SiteHeader />
           <div className="relative px-6 pt-[180px] text-center md:pt-[15.625vw]">
             <p className="text-[11px] leading-normal tracking-[0.15em] uppercase md:text-[clamp(8px,0.833333vw,16px)]">
               About Decofice

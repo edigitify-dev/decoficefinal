@@ -5,7 +5,6 @@ import { FaqSection } from "@/components/home/sections/faq-section";
 import { PartnersSection } from "@/components/home/sections/project-sections";
 import { TestimonialsSection } from "@/components/home/sections/testimonials-section";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
 import { ButtonLink } from "@/components/ui/button-link";
 import { WorkTimeline } from "@/components/ui/work-timeline";
 import { statistics } from "@/data/home";
@@ -90,9 +89,6 @@ const regions = [
 export default function NriPage() {
   return (
     <div className={styles.page}>
-      <a href="#main-content" className="skip-link">
-        Skip to content
-      </a>
       <main id="main-content">
         <section className={styles.hero} aria-labelledby="nri-title">
           {nriImages.hero && (
@@ -105,7 +101,6 @@ export default function NriPage() {
               className={styles.frameImage}
             />
           )}
-          <SiteHeader />
           <p className={styles.eyebrow}>
             Home construction in India for NRIs and Indians living abroad
           </p>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { SiteHeader } from "@/components/layout/site-header";
 import { siteConfig } from "@/config/site";
 import { cormorant, manrope, openSans, sora } from "./fonts";
 import "./globals.css";
@@ -20,6 +21,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       {/* Grammarly can add body attributes before React hydrates. */}
       <body className="min-h-full" suppressHydrationWarning>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        <SiteHeader />
         {children}
       </body>
     </html>

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ContactSection } from "@/components/home/sections/contact-section";
 import { FaqSection } from "@/components/home/sections/faq-section";
 import { TestimonialsSection } from "@/components/home/sections/testimonials-section";
-import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ButtonLink } from "@/components/ui/button-link";
 import { InternationalDeliverySections } from "./international-delivery-sections";
@@ -43,10 +42,6 @@ const regions = [
 export default function InternationalPage() {
   return (
     <div className={styles.page}>
-      <a href="#main-content" className="skip-link">
-        Skip to content
-      </a>
-      <SiteHeader />
       <main id="main-content">
         <section className={styles.hero} aria-labelledby="international-title">
           <h1 id="international-title">

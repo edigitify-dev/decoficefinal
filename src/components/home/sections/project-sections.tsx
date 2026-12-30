@@ -6,11 +6,11 @@ import { ButtonLink } from "@/components/ui/button-link";
 export function ProjectsSection() {
   return (
     <section
-      className="projects-section section-space"
+      className="projects-section content-container section-space"
       id="projects"
       aria-labelledby="projects-title"
     >
-      <div className="section-heading content-container grid">
+      <div className="section-heading grid">
         <h2 id="projects-title" className="display-heading">
           Spaces That Speak For Themselves
         </h2>
@@ -54,69 +54,6 @@ export function ProjectsSection() {
       </div>
       <div className="projects-action flex justify-center">
         <ButtonLink href="/projects">Explore Projects</ButtonLink>
-      </div>
-    </section>
-  );
-}
-
-const styleRows = [
-  ["Modern", "Contemporary", "Minimalist", "Japanese Inspired", "Tropical"],
-  ["Vernacular", "Traditional Indian", "Classic", "Rustic"],
-];
-
-export function DesignStylesSection() {
-  return (
-    <section
-      className="design-styles-section section-space relative overflow-hidden text-paper"
-      aria-labelledby="styles-title"
-    >
-      <Image
-        src={assets.stylesUnderlay}
-        alt=""
-        width={1476}
-        height={984}
-        className="styles-underlay"
-        sizes="100vw"
-      />
-      <Image
-        src={assets.styles}
-        alt="A traditional Indian courtyard with carved stone columns and a garden"
-        width={1440}
-        height={1080}
-        className="styles-background"
-        sizes="100vw"
-      />
-      <div className="styles-shade" />
-      <div className="styles-content relative text-center">
-        <h2 id="styles-title" className="display-heading">
-          Every style, designed with intent.
-        </h2>
-        <p>
-          Decofice is a design-focused brand: every project starts with design, and every decision
-          serves it.
-        </p>
-        <div className="style-rows">
-          {styleRows.map((row, index) => (
-            <ul key={index} className="flex flex-wrap items-center justify-center">
-              {row.map((style, i) => (
-                <li key={style} className="flex items-center">
-                  <span className={style === "Traditional Indian" ? "featured-style" : ""}>
-                    {style}
-                  </span>
-                  {i < row.length - 1 && (
-                    <Image
-                      src={assets.rules.style}
-                      alt=""
-                      width={22}
-                      height={1}
-                      className="style-divider"
-                    />
-                  )}
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
       </div>
     </section>
   );

@@ -5,7 +5,6 @@ import { FaqSection } from "@/components/home/sections/faq-section";
 import { PartnersSection } from "@/components/home/sections/project-sections";
 import { TestimonialsSection } from "@/components/home/sections/testimonials-section";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
 import { ProjectGallery } from "@/components/projects/project-gallery";
 import { ButtonLink } from "@/components/ui/button-link";
 import { assets } from "@/config/assets";
@@ -92,9 +91,6 @@ const benefits = [
 export default function FarmhousePage() {
   return (
     <div className={styles.page}>
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
       <main id="main-content">
         <section className={styles.hero} aria-labelledby="farmhouse-title">
           {farmhouseImages.hero && (
@@ -107,7 +103,6 @@ export default function FarmhousePage() {
               className={styles.heroImage}
             />
           )}
-          <SiteHeader />
           <div className={styles.heroCopy}>
             <p className={styles.heroLabel}>
               Luxury farmhouse architects in Delhi NCR &amp; across India

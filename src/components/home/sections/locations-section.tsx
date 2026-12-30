@@ -106,7 +106,7 @@ export function LocationsSection() {
           cities, with design consultation for homeowners worldwide.
         </p>
       </div>
-      <div className="content-container grid items-start gap-10 lg:grid-cols-[360px_minmax(0,1fr)]">
+      <div className="content-container grid items-start gap-10 md:mt-12 lg:grid-cols-[360px_minmax(0,1fr)]">
         <div className="location-lists static!">
           <div>
             <h3>

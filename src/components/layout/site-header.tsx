@@ -21,20 +21,65 @@ const mainLinks = [
   { label: "Career", href: "/career" },
 ] as const;
 
+const darkHeroRoutes = new Set([
+  "/",
+  "/about-us",
+  "/career",
+  "/contact-us",
+  "/farmhouse",
+  "/international",
+  "/nri",
+]);
+const scrollThreshold = 8;
+type ScrollState = "top" | "hidden" | "revealed";
+
 function canHover(pointerType: string) {
   return (
     pointerType === "mouse" && window.matchMedia("(min-width: 48rem) and (hover: hover)").matches
   );
 }
 
-export function SiteHeader({ appearance = "dark" }: { appearance?: "dark" | "light" } = {}) {
+export function SiteHeader() {
   const pathname = usePathname();
+  return <NavigationHeader key={pathname} pathname={pathname} />;
+}
+
+function NavigationHeader({ pathname }: { pathname: string }) {
   const activeHref = pathname.startsWith("/projects/") ? "/projects" : pathname;
+  const [scrollState, setScrollState] = useState<ScrollState>("top");
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesMenu = useRef<HTMLDivElement>(null);
   const servicesTrigger = useRef<HTMLButtonElement>(null);
-  const isLight = appearance === "light";
+  const isLight = scrollState !== "top" || !darkHeroRoutes.has(pathname);
+
+  useEffect(() => {
+    let previousPosition = 0;
+    let frame: number | null = null;
+
+    function updateVisibility() {
+      frame = null;
+      const position = Math.max(0, window.scrollY);
+      if (position <= scrollThreshold) {
+        previousPosition = position;
+        setScrollState("top");
+      } else if (Math.abs(position - previousPosition) >= scrollThreshold) {
+        setScrollState(position < previousPosition ? "revealed" : "hidden");
+        previousPosition = position;
+      }
+    }
+
+    function scheduleUpdate() {
+      if (frame === null) frame = window.requestAnimationFrame(updateVisibility);
+    }
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    scheduleUpdate();
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     if (!servicesOpen) return;
@@ -59,7 +104,9 @@ export function SiteHeader({ appearance = "dark" }: { appearance?: "dark" | "lig
 
   return (
     <header
-      className={`absolute inset-x-0 top-0 z-30 flex h-20 items-center justify-between gap-5 px-6 py-4 md:h-[4.8958vw] md:gap-0 md:px-[7.361111vw] md:py-[1.111111vw] ${isLight ? "text-ink" : "text-paper"}`}
+      data-scroll-state={scrollState}
+      data-menu-open={menuOpen ? "" : undefined}
+      className={`${styles.header} fixed inset-x-0 top-0 z-40 flex h-20 items-center justify-between gap-5 px-6 py-4 md:h-[4.8958vw] md:gap-0 md:px-[7.361111vw] md:py-[1.111111vw] ${isLight ? "text-ink" : "text-paper"}`}
     >
       <Link
         href="/#main-content"

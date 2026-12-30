@@ -15,17 +15,24 @@ type ServicesSectionProps = {
   image?: { src: string; alt: string } | null;
   description?: string;
   className?: string;
+  background?: "dark" | "light";
+  architectureRises?: boolean;
+  constructionLabel?: string;
 };
 
 export function ServicesSection({
   heading = "SERVICES",
   label = "Services",
   image = homeServicesImage,
-  description = "Architecture, interior design, and construction solutions.",
+  description = "Architecture, interior design, and construction.",
   className = "",
+  background = "dark",
+  architectureRises = true,
+  constructionLabel = "SOLUTIONS",
 }: ServicesSectionProps = {}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
+  const [hoveredWord, setHoveredWord] = useState<string | null>(null);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -58,8 +65,32 @@ export function ServicesSection({
     { text: "ARCHITECTURE", className: "word-architecture", start: 0.06, end: 1 },
     { text: "INTERIOR", className: "word-interior", start: 0.26, end: 0.46 },
     { text: "DESIGN", className: "word-design", start: 0.43, end: 0.63 },
-    { text: "SOLUTIONS", className: "word-construction", start: 0.6, end: 0.82 },
+    { text: constructionLabel, className: "word-construction", start: 0.6, end: 0.82 },
   ];
+  const photoClip = `inset(${progress * 14}% ${progress * 12}% round 4px)`;
+  const serviceWords = words.map(({ text, className, start, end }) => {
+    const reveal = Math.min(1, Math.max(0, (progress - start) / (end - start)));
+
+    return (
+      <span
+        key={text}
+        className={className}
+        data-hovered={hoveredWord === text}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") setHoveredWord(text);
+        }}
+        onPointerLeave={() => setHoveredWord(null)}
+        style={{
+          clipPath: `inset(0 ${100 - reveal * 100}% 0 0)`,
+          ...(architectureRises && className === "word-architecture"
+            ? { transform: `translate(-50%, ${(1 - progress) * 78}vh)` }
+            : {}),
+        }}
+      >
+        {text}
+      </span>
+    );
+  });
 
   return (
     <div
@@ -71,13 +102,17 @@ export function ServicesSection({
         id="services"
         className="services-section relative overflow-hidden"
         aria-label={label}
+        data-background={background}
       >
-        <div
-          className="services-photo"
-          style={{
-            clipPath: `inset(${progress * 14}% ${progress * 12}% round 4px)`,
-          }}
-        >
+        {background === "light" && (
+          <div
+            className="service-words service-words--on-background font-sora font-bold"
+            aria-hidden="true"
+          >
+            {serviceWords}
+          </div>
+        )}
+        <div className="services-photo" style={{ clipPath: photoClip }}>
           {image && (
             <Image src={image.src} alt={image.alt} width={1440} height={960} sizes="100vw" />
           )}
@@ -89,24 +124,12 @@ export function ServicesSection({
         >
           {heading}
         </h2>
-        <div className="service-words font-sora font-bold" aria-hidden="true">
-          {words.map(({ text, className, start, end }) => {
-            const reveal = Math.min(1, Math.max(0, (progress - start) / (end - start)));
-            return (
-              <span
-                key={text}
-                className={className}
-                style={{
-                  clipPath: `inset(0 ${100 - reveal * 100}% 0 0)`,
-                  ...(text === "ARCHITECTURE"
-                    ? { transform: `translate(-50%, ${(1 - progress) * 78}vh)` }
-                    : {}),
-                }}
-              >
-                {text}
-              </span>
-            );
-          })}
+        <div
+          className="service-words font-sora font-bold"
+          aria-hidden="true"
+          style={background === "light" ? { clipPath: photoClip } : undefined}
+        >
+          {serviceWords}
         </div>
         <p className="sr-only">{description}</p>
       </section>

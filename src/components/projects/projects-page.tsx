@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ContactSection } from "@/components/home/sections/contact-section";
 import {
@@ -35,14 +34,6 @@ export function ProjectsPage({ initialCategory = "All" }: { initialCategory?: Pr
 
   return (
     <div className="relative min-h-screen bg-paper text-ink">
-      <a
-        href="#main-content"
-        className="fixed top-3 left-3 z-50 -translate-y-[180%] bg-ink px-5 py-3 text-paper focus:translate-y-0"
-      >
-        Skip to content
-      </a>
-      <SiteHeader appearance="light" />
-
       <main
         id="main-content"
         className="px-(--gutter) pt-32 pb-16 md:pt-[11.666667vw] sm:pb-[5.555556vw]"

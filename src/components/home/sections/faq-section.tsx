@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { assets } from "@/config/assets";
-import { faqs } from "@/data/home";
+import { homeFaq } from "@/data/faqs";
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -11,14 +11,12 @@ export function FaqSection() {
     <section id="faqs" className="faq-section content-container grid" aria-labelledby="faq-title">
       <div>
         <h2 id="faq-title" className="display-heading">
-          Questions Our
-          <br />
-          Clients Ask
+          {homeFaq.heading}
         </h2>
-        <p className="faq-introduction">Luxury architecture and interior design FAQs</p>
+        <p className="faq-introduction">{homeFaq.introduction}</p>
       </div>
       <div className="faq-list">
-        {faqs.map((faq, index) => (
+        {homeFaq.questions.map((faq, index) => (
           <div key={faq.question} className="faq-item">
             <h3>
               <button
@@ -45,7 +43,7 @@ export function FaqSection() {
                 <p>{faq.answer}</p>
               </div>
             </div>
-            {index < faqs.length - 1 && (
+            {index < homeFaq.questions.length - 1 && (
               <Image src={assets.rules.faq} width={623} height={1} alt="" />
             )}
           </div>

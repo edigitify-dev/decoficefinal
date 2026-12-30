@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { CareerTeamSection } from "./team-section";
 import { CareerValuesSection } from "./values-section";
@@ -72,9 +71,6 @@ const benefits = [
 export function CareerPage() {
   return (
     <div className={styles.page}>
-      <a className={styles.skipLink} href="#main-content">
-        Skip to content
-      </a>
       <main id="main-content">
         <section className={styles.hero} aria-labelledby="career-title">
           <div className={styles.heroImageFrame} aria-hidden="true">
@@ -87,8 +83,6 @@ export function CareerPage() {
               className={styles.photograph}
             />
           </div>
-          <SiteHeader />
-
           <div className={styles.heroContent}>
             <p className={styles.eyebrow}>Now Inviting Applications</p>
             <h1 id="career-title" className={styles.title}>

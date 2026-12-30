@@ -2,7 +2,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { HeroSection } from "./sections/hero-section";
 import { AboutSection } from "./sections/about-section";
 import { DisciplinesSection } from "./sections/disciplines-section";
-import { DesignStylesSection, PartnersSection, ProjectsSection } from "./sections/project-sections";
+import { PartnersSection, ProjectsSection } from "./sections/project-sections";
+import { DesignStylesSection } from "./sections/design-styles-section";
 import { ConsultationSection, ServicesSection } from "./sections/services-section";
 import { PhilosophySection, ProcessSection } from "./sections/process-section";
 import { LocationsSection } from "./sections/locations-section";
@@ -13,9 +14,6 @@ import { ContactSection } from "./sections/contact-section";
 export function HomePage() {
   return (
     <>
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
       <main id="main-content">
         <HeroSection />
         <AboutSection />
@@ -23,7 +21,11 @@ export function HomePage() {
         <ProjectsSection />
         <DesignStylesSection />
         <PartnersSection />
-        <ServicesSection />
+        <ServicesSection
+          background="light"
+          architectureRises={false}
+          constructionLabel="CONSTRUCTION"
+        />
         <ConsultationSection />
         <ProcessSection />
         <PhilosophySection />

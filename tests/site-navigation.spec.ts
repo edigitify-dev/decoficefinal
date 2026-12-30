@@ -59,6 +59,43 @@ for (const width of [1440, 390]) {
     await expect(page).toHaveURL(/\/nri$/);
     await expect(nav.getByRole("link", { name: "For NRIs", exact: true })).toBeHidden();
   });
+
+  test(`the navbar returns on upward scroll beyond the hero at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+
+    const header = page.getByRole("banner");
+    const hero = page.locator(".hero-scroll-track[data-parallax]");
+    await expect(hero).toBeVisible();
+    await expect(header).toBeInViewport({ ratio: 1 });
+
+    const pastHero = await hero.evaluate((track) => {
+      return scrollY + track.getBoundingClientRect().bottom + innerHeight * 0.75;
+    });
+    const scrollTo = (top: number) =>
+      page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+
+    await scrollTo(pastHero);
+    await expect(header).not.toBeInViewport();
+
+    await scrollTo(pastHero - 120);
+    await expect(header).toBeInViewport({ ratio: 1 });
+    await expect(header).toHaveCSS("position", "fixed");
+    await expect(header).toHaveCSS("background-color", "rgb(234, 234, 234)");
+
+    if (width === 390) {
+      await header.getByRole("button", { name: "Open navigation" }).click();
+      await expect(header.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+      await header.getByRole("button", { name: "Close navigation" }).click();
+    }
+
+    await scrollTo(pastHero);
+    await expect(header).not.toBeInViewport();
+
+    await scrollTo(0);
+    await expect(header).toBeInViewport({ ratio: 1 });
+    await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  });
 }
 
 test("the desktop dropdown opens on hover and stays open while moving to a link", async ({

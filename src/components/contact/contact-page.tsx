@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { OfficeSection } from "./office-section";
 import { MeetingScheduler } from "./meeting-scheduler";
@@ -52,16 +51,12 @@ export function ContactPage({
 }) {
   return (
     <div className={styles.page}>
-      <a className={styles.skipLink} href="#main-content">
-        Skip to content
-      </a>
       <section className={styles.hero} aria-label="Contact Decofice">
         <div className={styles.heroImageFrame} aria-hidden="true">
           {heroImage && (
             <Image src={heroImage} alt="" fill preload sizes="100vw" className={styles.heroImage} />
           )}
         </div>
-        <SiteHeader />
       </section>
 
       <main id="main-content">
