@@ -5,6 +5,17 @@ import { useRef } from "react";
 import { assets } from "@/config/assets";
 import { testimonials } from "@/data/home";
 
+const clientCollageImages = [
+  "/client/Advisory%206.jpg",
+  "/client/Centrix%205.jpg",
+  "/client/Chrys%204.jpg",
+  "/client/Confidential%201.jpg",
+  "/client/Cybrosys%206.jpg",
+  "/client/Elemental%209.jpg",
+  "/client/Naik%205.jpg",
+  "/client/Pramukh%202.jpg",
+] as const;
+
 function Chevron({ direction }: { direction: "left" | "right" }) {
   return (
     <svg
@@ -56,8 +67,16 @@ export function TestimonialsSection() {
       aria-labelledby="testimonials-title"
     >
       <div className="testimonial-mosaic" aria-hidden="true">
-        {Array.from({ length: 8 }, (_, index) => (
-          <span key={index} className={`mosaic-tile mosaic-tile--${index}`} />
+        {clientCollageImages.map((src, index) => (
+          <span key={src} className={`mosaic-tile mosaic-tile--${index}`}>
+            <Image
+              src={src}
+              alt=""
+              fill
+              sizes="13vw"
+              className="object-cover"
+            />
+          </span>
         ))}
       </div>
       <h2 id="testimonials-title" className="display-heading text-center">

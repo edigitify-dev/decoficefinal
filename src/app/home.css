@@ -1064,6 +1064,7 @@ button.consultation-row[data-active="true"]::before {
 }
 .mosaic-tile {
   position: absolute;
+  overflow: hidden;
   width: 12.569444%;
   height: 300px;
   border-radius: 16px;
