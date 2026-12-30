@@ -107,13 +107,14 @@
   letter-spacing: -0.015em;
 }
 
-.statement .word {
-  color: #d8d8d8;
-  transition: color 300ms ease;
-}
-.statement .highlightedWord {
-  color: var(--foreground);
-  transition: color 300ms ease;
+@media (prefers-reduced-motion: no-preference) {
+  .statement .letter {
+    transition: color 300ms ease;
+  }
+
+  .statement .letter[data-highlighted="false"] {
+    color: #d8d8d8;
+  }
 }
 
 .metrics {
@@ -383,9 +384,6 @@
     margin-top: 32px;
     font-size: 23px;
   }
-  .statement span {
-    color: #666;
-  }
   .metrics {
     margin: 42px 0 0;
   }
@@ -486,8 +484,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .statement .word,
-  .statement .highlightedWord {
+  .statement .letter {
     transition: none;
   }
 }

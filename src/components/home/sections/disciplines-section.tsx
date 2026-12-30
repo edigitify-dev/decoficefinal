@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useRef } from "react";
+import { useCallback, useRef, type CSSProperties } from "react";
 import { assets } from "@/config/assets";
 import { disciplines } from "@/data/home";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -13,7 +13,7 @@ function blendAt(position: number, boundary: number, reducedMotion: boolean) {
   return progress * progress * (3 - 2 * progress);
 }
 
-/** Pins the introduction and three cards until their scroll sequence is complete. */
+/** Pins the introduction and discipline panels until their scroll sequence is complete. */
 export function DisciplinesSection() {
   const trackRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -22,8 +22,20 @@ export function DisciplinesSection() {
     const style = panelRef.current?.style;
     if (!style) return;
     style.setProperty("--discipline-reveal", String(blendAt(position, 1, reducedMotion)));
-    style.setProperty("--discipline-hospitality", String(blendAt(position, 2, reducedMotion)));
-    style.setProperty("--discipline-commercial", String(blendAt(position, 3, reducedMotion)));
+    disciplines.forEach((_, index) => {
+      const transitionIn = index === 0 ? 0 : blendAt(position, index + 1, reducedMotion);
+      const transitionOut =
+        index === disciplines.length - 1 ? 0 : blendAt(position, index + 2, reducedMotion);
+      const weight =
+        index === 0 ? 1 - transitionOut : index === disciplines.length - 1
+          ? transitionIn
+          : transitionIn * (1 - transitionOut);
+      style.setProperty(`--discipline-card-${index}`, String(weight));
+    });
+    style.setProperty(
+      "--discipline-progress",
+      String(Math.min(1, Math.max(0, (position - 1) / (disciplines.length - 1)))),
+    );
   }, []);
   const stage = useScrollSequence({ trackRef, panelRef, steps, onProgress: updateProgress }) - 1;
   const isIntro = stage === -1;
@@ -38,6 +50,9 @@ export function DisciplinesSection() {
       aria-label={isIntro ? "The disciplines — What we do" : current.title}
     >
       <div ref={panelRef} className="discipline-section overflow-hidden">
+        <p className="discipline-intro-eyebrow font-sora" aria-hidden={!isIntro}>
+          Architecture, interior design and construction services
+        </p>
         <h2 className="discipline-intro-title font-cormorant font-bold" aria-hidden={!isIntro}>
           THE DISCIPLINES — What we do
         </h2>
@@ -54,6 +69,11 @@ export function DisciplinesSection() {
                   : ""
               }
               className={`discipline-image discipline-image--${discipline.imageClass} ${Math.max(0, stage) === index ? "is-active" : ""}`}
+              style={
+                {
+                  "--discipline-weight": `var(--discipline-card-${index}, ${index === 0 ? 1 : 0})`,
+                } as CSSProperties
+              }
               sizes="100vw"
               loading="eager"
             />
@@ -77,16 +97,22 @@ export function DisciplinesSection() {
                 key={discipline.title}
                 className="discipline-copy-grid grid"
                 data-discipline={discipline.imageClass}
+                style={
+                  {
+                    "--discipline-weight": `var(--discipline-card-${index}, ${index === 0 ? 1 : 0})`,
+                  } as CSSProperties
+                }
                 aria-hidden={stage !== index}
                 inert={stage !== index}
               >
                 <div>
                   <p className="discipline-number font-sora">0{index + 1}</p>
                   <h2 className="font-cormorant font-bold">{discipline.title}</h2>
+                  <p className="discipline-kicker">{discipline.keyword}</p>
                 </div>
                 <div>
                   <p className="discipline-description">{discipline.description}</p>
-                  <ButtonLink href="#contact" variant="outline">
+                  <ButtonLink href={discipline.href} variant="outline">
                     {discipline.cta}
                   </ButtonLink>
                 </div>

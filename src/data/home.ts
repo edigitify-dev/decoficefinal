@@ -11,26 +11,62 @@ export const disciplines = [
   {
     title: "Residential",
     image: assets.residential,
+    keyword: "Luxury villa, kothi and farmhouse architects",
     description:
       "Luxury homes, villas, kothis and farmhouses, designed and built as one. Architecture, interiors and turnkey construction for families across 18 cities in India.",
-    cta: "Explore Residential",
+    cta: "Explore residential",
+    href: "https://www.decofice.com/residential",
     imageClass: "residential",
-  },
-  {
-    title: "Resorts & Hotels",
-    image: assets.hospitality,
-    description:
-      "Experience-led resorts and boutique hotels, designed and built turnkey, with collaborations that help owners lease to established hotel chains.",
-    cta: "Explore Resorts & Hotels",
-    imageClass: "hospitality",
   },
   {
     title: "Commercial",
     image: assets.commercial,
+    keyword: "Office and retail interior design and build",
     description:
       "Offices and retail spaces planned around how your team works and how your brand is experienced, delivered design and build.",
-    cta: "Explore Commercial",
+    cta: "Explore commercial",
+    href: "https://commercial.decofice.com",
     imageClass: "commercial",
+  },
+  {
+    title: "Resorts & Hotels",
+    image: assets.hospitality,
+    keyword: "Resort architects and hotel interior designers",
+    description:
+      "Experience-led resorts and boutique hotels, designed and built turnkey, with collaborations that help owners lease to established hotel chains.",
+    cta: "Explore resorts and hotels",
+    href: "https://resort.decofice.com",
+    imageClass: "hospitality",
+  },
+  {
+    title: "Weekend Homes",
+    image: assets.disciplineWeekend,
+    keyword: "Farmhouse, hill and weekend home design",
+    description:
+      "Second homes in the hills, the countryside and by the coast, designed for slow weekends, and for rental income when you are away.",
+    cta: "Explore weekend homes",
+    href: "https://www.decofice.com/second-home",
+    imageClass: "weekend",
+  },
+  {
+    title: "For NRIs & Indians Abroad",
+    image: assets.disciplineNri,
+    keyword: "NRI home construction in India",
+    description:
+      "Build your home in India while you live abroad, with one dedicated project manager, weekly updates, site surveillance and milestone payments.",
+    cta: "Building from abroad",
+    href: "https://www.decofice.com/nri",
+    imageClass: "nri",
+  },
+  {
+    title: "Global Design Consultation",
+    image: assets.disciplineInternational,
+    keyword: "International architecture and interior design",
+    description:
+      "Bespoke architecture and interior design for private residences, boutique hotels and resorts worldwide, delivered as a complete design package.",
+    cta: "Explore international",
+    href: "https://www.decofice.com/international",
+    imageClass: "international",
   },
 ] as const;
 

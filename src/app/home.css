@@ -333,8 +333,7 @@
 }
 .discipline-section {
   --discipline-reveal: 0;
-  --discipline-hospitality: 0;
-  --discipline-commercial: 0;
+  --discipline-progress: 0;
   --discipline-frame-top: 15.652174%;
   --discipline-frame-bottom: 15.543478%;
   --discipline-frame-inline: 14.861111%;
@@ -361,6 +360,22 @@
     opacity var(--discipline-scrub) ease-out,
     transform var(--discipline-scrub) ease-out;
 }
+.discipline-intro-eyebrow {
+  position: absolute;
+  z-index: 2;
+  top: 5.2%;
+  left: 50%;
+  width: 90%;
+  transform: translate(-50%, calc(-8px * var(--discipline-reveal)));
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: calc(1 - var(--discipline-reveal));
+  transition:
+    opacity var(--discipline-scrub) ease-out,
+    transform var(--discipline-scrub) ease-out;
+}
 .discipline-art {
   position: absolute;
   inset: 0;
@@ -374,34 +389,19 @@
 }
 .discipline-image {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
   object-fit: cover;
+  opacity: var(--discipline-weight);
   transition: opacity var(--discipline-scrub) ease-out;
 }
-/* Keep the previous image under each incoming panel during the crossfade. */
 .discipline-image--residential {
-  left: -1.736111%;
-  top: -0.543478%;
-  width: 103.472222%;
-  height: 101.195652%;
   scale: calc(
     var(--discipline-intro-scale) + (1 - var(--discipline-intro-scale)) * var(--discipline-reveal)
   );
   transition: scale var(--discipline-scrub) ease-out;
-}
-.discipline-image--hospitality {
-  left: -3.263889%;
-  top: -0.76087%;
-  width: 115.277778%;
-  height: 101.521739%;
-  opacity: var(--discipline-hospitality);
-}
-.discipline-image--commercial {
-  left: -8.209861%;
-  top: -1.195652%;
-  width: 116.419722%;
-  height: 102.5%;
-  opacity: var(--discipline-commercial);
 }
 .discipline-gradient {
   position: absolute;
@@ -427,36 +427,26 @@
   position: absolute;
   top: -6px;
   left: 0;
-  width: calc(100% / 3);
+  width: calc(100% / 6);
   height: 6px;
-  translate: calc(100% * (var(--discipline-hospitality) + var(--discipline-commercial))) 0;
+  translate: calc(500% * var(--discipline-progress)) 0;
   transition: translate var(--discipline-scrub) ease-out;
 }
 .discipline-copy-stack {
   display: grid;
 }
 .discipline-copy-grid {
-  --copy-weight: 1;
   position: relative;
   grid-area: 1 / 1;
   align-self: end;
   margin: 52px var(--gutter) 0;
   grid-template-columns: 1fr 1fr;
   gap: 12.777778vw;
-  opacity: max(0, calc(2 * var(--copy-weight) - 1));
-  translate: 0 calc(12px * (1 - var(--copy-weight) * var(--discipline-reveal)));
+  opacity: calc(var(--discipline-weight) * var(--discipline-reveal));
+  translate: 0 calc(12px * (1 - var(--discipline-weight) * var(--discipline-reveal)));
   transition:
     opacity var(--discipline-scrub) ease-out,
     translate var(--discipline-scrub) ease-out;
-}
-.discipline-copy-grid[data-discipline="residential"] {
-  --copy-weight: calc(1 - var(--discipline-hospitality));
-}
-.discipline-copy-grid[data-discipline="hospitality"] {
-  --copy-weight: calc(var(--discipline-hospitality) * (1 - var(--discipline-commercial)));
-}
-.discipline-copy-grid[data-discipline="commercial"] {
-  --copy-weight: var(--discipline-commercial);
 }
 .discipline-number {
   padding-top: 12px;
@@ -468,6 +458,12 @@
   margin-top: 32px;
   font-size: 48px;
   line-height: 40px;
+}
+.discipline-kicker {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.35;
+  text-transform: uppercase;
 }
 .discipline-description {
   min-height: 72px;
@@ -1827,6 +1823,10 @@ button.consultation-row[data-active="true"]::before {
     font-size: 48px;
     line-height: 48px;
   }
+  .discipline-intro-eyebrow {
+    top: 4.5%;
+    font-size: 10px;
+  }
   .discipline-section {
     --discipline-frame-top: 26.315789%;
     --discipline-frame-bottom: 15.789474%;
@@ -1852,6 +1852,10 @@ button.consultation-row[data-active="true"]::before {
     margin: 0 0 0 18px;
     font-size: clamp(28px, 9vw, 36px);
     line-height: 40px;
+  }
+  .discipline-kicker {
+    margin-top: 8px;
+    font-size: 12px;
   }
   .discipline-description {
     min-height: 0;
