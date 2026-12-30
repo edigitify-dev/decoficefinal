@@ -241,9 +241,6 @@
   left: 6.666667%;
   width: 36.944444%;
   text-align: center;
-  transition:
-    opacity var(--motion-panel) var(--motion-easing),
-    transform var(--motion-panel) var(--motion-easing);
 }
 .about-intro h2 {
   margin-top: 43px;
@@ -252,6 +249,7 @@
 }
 .about-visual {
   position: absolute;
+  z-index: 1;
   top: 0;
   left: 47.638889%;
   width: 52.361111%;
@@ -271,12 +269,9 @@
 }
 .about-details {
   position: absolute;
+  z-index: 0;
   inset: 0 6.666667% 0 56.388889%;
   opacity: 0;
-  transform: translateX(24px);
-  transition:
-    opacity var(--motion-panel) var(--motion-easing) 0s,
-    transform var(--motion-panel) var(--motion-easing) 0s;
   pointer-events: none;
 }
 .about-description {
@@ -327,13 +322,9 @@
 }
 .about-section.is-expanded .about-intro {
   opacity: 0;
-  transform: translateX(-24px);
 }
 .about-section.is-expanded .about-details {
   opacity: 1;
-  transform: translateX(0);
-  transition-duration: 180ms;
-  transition-delay: 320ms;
 }
 
 /* A native sticky track gives each discipline one viewport of scroll time. */
