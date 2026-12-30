@@ -360,22 +360,6 @@
     opacity var(--discipline-scrub) ease-out,
     transform var(--discipline-scrub) ease-out;
 }
-.discipline-intro-eyebrow {
-  position: absolute;
-  z-index: 2;
-  top: 5.2%;
-  left: 50%;
-  width: 90%;
-  transform: translate(-50%, calc(-8px * var(--discipline-reveal)));
-  font-size: 14px;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-transform: uppercase;
-  opacity: calc(1 - var(--discipline-reveal));
-  transition:
-    opacity var(--discipline-scrub) ease-out,
-    transform var(--discipline-scrub) ease-out;
-}
 .discipline-art {
   position: absolute;
   inset: 0;
@@ -1822,10 +1806,6 @@ button.consultation-row[data-active="true"]::before {
     top: 8.421053%;
     font-size: 48px;
     line-height: 48px;
-  }
-  .discipline-intro-eyebrow {
-    top: 4.5%;
-    font-size: 10px;
   }
   .discipline-section {
     --discipline-frame-top: 26.315789%;

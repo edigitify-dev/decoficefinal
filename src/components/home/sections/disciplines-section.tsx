@@ -50,9 +50,6 @@ export function DisciplinesSection() {
       aria-label={isIntro ? "The disciplines — What we do" : current.title}
     >
       <div ref={panelRef} className="discipline-section overflow-hidden">
-        <p className="discipline-intro-eyebrow font-sora" aria-hidden={!isIntro}>
-          Architecture, interior design and construction services
-        </p>
         <h2 className="discipline-intro-title font-cormorant font-bold" aria-hidden={!isIntro}>
           THE DISCIPLINES — What we do
         </h2>
