@@ -1230,6 +1230,13 @@ button.consultation-row[data-active="true"]::before {
 .faq-list {
   min-width: 0;
 }
+@media (min-width: 768px) {
+  .faq-heading {
+    position: sticky;
+    top: max(56px, calc(4.8958vw + 16px));
+    align-self: start;
+  }
+}
 .faq-item h3 button {
   display: flex;
   width: 100%;
@@ -2206,8 +2213,8 @@ button.consultation-row[data-active="true"]::before {
     padding-right: 0;
   }
   .contact-content .display-heading {
-    font-size: 44px;
-    line-height: 52px;
+    font-size: clamp(36px, 11.3vw, 44px);
+    line-height: 1.18;
   }
   .contact-content > p {
     max-width: 340px;

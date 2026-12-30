@@ -9,7 +9,7 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   return (
     <section id="faqs" className="faq-section content-container grid" aria-labelledby="faq-title">
-      <div>
+      <div className="faq-heading">
         <h2 id="faq-title" className="display-heading">
           {homeFaq.heading}
         </h2>
