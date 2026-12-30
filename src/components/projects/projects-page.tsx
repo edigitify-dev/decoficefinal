@@ -41,11 +41,11 @@ export function ProjectsPage({ initialCategory = "All" }: { initialCategory?: Pr
       >
         Skip to content
       </a>
-      <SiteHeader appearance="light" sectionBaseHref="/" activeHref="/projects" />
+      <SiteHeader appearance="light" />
 
       <main
         id="main-content"
-        className="px-(--gutter) pt-32 pb-16 sm:pt-[11.666667vw] sm:pb-[5.555556vw]"
+        className="px-(--gutter) pt-32 pb-16 md:pt-[11.666667vw] sm:pb-[5.555556vw]"
       >
         <p className="text-xs leading-normal font-semibold tracking-[0.15em] text-brand uppercase sm:text-[0.833333vw]">
           Library

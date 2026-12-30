@@ -1,0 +1,112 @@
+import { expect, test } from "@playwright/test";
+
+const routes = [
+  "/",
+  "/nri",
+  "/farmhouse",
+  "/international",
+  "/projects",
+  "/projects/orchard-house",
+  "/about-us",
+  "/career",
+  "/contact-us",
+];
+
+const links = [
+  ["Services", "/#services"],
+  ["Disciplines", "/#disciplines"],
+  ["Farmhouses", "/farmhouse"],
+  ["For NRIs", "/nri"],
+  ["International", "/international"],
+  ["Projects", "/projects"],
+  ["About Us", "/about-us"],
+  ["Career", "/career"],
+];
+
+for (const width of [1440, 390]) {
+  test(`the NRI navigation is available on every page at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+
+    for (const route of routes) {
+      await test.step(route, async () => {
+        await page.goto(route);
+        const nav = page.getByRole("navigation", { name: "Main navigation" });
+        const toggle = page.getByRole("button", { name: "Open navigation" });
+
+        if (width === 390) {
+          await expect(nav).toBeHidden();
+          await toggle.press("Enter");
+        } else {
+          await expect(toggle).toBeHidden();
+        }
+
+        await expect(nav).toBeVisible();
+        await nav.getByRole("button", { name: "What We Do" }).press("Enter");
+        const navLinks = nav.getByRole("link");
+        await expect(navLinks).toHaveCount(links.length);
+        for (const [index, [label, href]] of links.entries()) {
+          await expect(navLinks.nth(index)).toHaveAccessibleName(label);
+          await expect(navLinks.nth(index)).toHaveAttribute("href", href);
+        }
+        await expect(
+          page.locator("header").getByRole("link", { name: "Contact Us", exact: true }),
+        ).toHaveAttribute("href", route === "/contact-us" ? "#meeting" : "/contact-us");
+      });
+    }
+
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    await nav.getByRole("link", { name: "For NRIs", exact: true }).click();
+    await expect(page).toHaveURL(/\/nri$/);
+    await expect(nav.getByRole("link", { name: "For NRIs", exact: true })).toBeHidden();
+  });
+}
+
+test("the desktop dropdown opens on hover and stays open while moving to a link", async ({
+  page,
+}) => {
+  await page.goto("/nri");
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  const trigger = nav.getByRole("button", { name: "What We Do" });
+  const link = nav.getByRole("link", { name: "Services", exact: true });
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await trigger.hover();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  const pageBackground = await page.locator("body").evaluate((body) => {
+    return getComputedStyle(body).backgroundColor;
+  });
+  await expect(nav.locator("#what-we-do-navigation > ul")).toHaveCSS(
+    "background-color",
+    pageBackground,
+  );
+  await link.hover();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await nav.getByRole("link", { name: "Projects", exact: true }).hover();
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+
+  await trigger.hover();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+
+  await trigger.press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(link).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+});
+
+test.describe("touch navigation", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+
+  test("the dropdown toggles on tap", async ({ page }) => {
+    await page.goto("/nri");
+    await page.getByRole("button", { name: "Open navigation" }).tap();
+    const trigger = page.getByRole("button", { name: "What We Do" });
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    const link = nav.getByRole("link", { name: "For NRIs", exact: true });
+    await trigger.tap();
+    await expect(link).toBeVisible();
+    await trigger.tap();
+    await expect(link).toBeHidden();
+  });
+});

@@ -1,0 +1,101 @@
+.chevron {
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 180ms ease;
+}
+
+[aria-expanded="true"] > .chevron {
+  transform: translateY(25%) rotate(225deg);
+}
+
+.dropdownSurface {
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+  border-top-color: var(--brand);
+  border-radius: 14px;
+  background: var(--background);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--foreground) 26%, transparent);
+  color: var(--foreground);
+}
+
+.dropdownLink {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 14px;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.dropdownLink > span {
+  color: color-mix(in srgb, var(--brand) 70%, var(--foreground));
+  opacity: 0.55;
+  transition:
+    opacity 160ms ease,
+    translate 160ms ease;
+}
+
+.dropdownLink:is(:hover, :focus-visible, [aria-current="page"]) {
+  background-color: color-mix(in srgb, var(--brand) 12%, var(--background));
+}
+
+.dropdownLink:is(:hover, :focus-visible) > span {
+  opacity: 1;
+  translate: 2px 0;
+}
+
+@media (width < 48rem) {
+  .dropdown[inert] {
+    display: none;
+  }
+}
+
+@media (width >= 48rem) {
+  .dropdown {
+    position: absolute;
+    z-index: 1;
+    inset: 100% auto auto -14px;
+    width: 232px;
+    padding-top: 12px;
+    transition:
+      opacity 200ms ease-out,
+      visibility 0s;
+  }
+
+  .dropdownSurface {
+    padding: 8px;
+    transition: translate 200ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .dropdown[inert] {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 200ms ease-in,
+      visibility 0s 200ms;
+  }
+
+  .dropdown[inert] > .dropdownSurface {
+    translate: 0 -6px;
+  }
+
+  .dropdownLink {
+    min-height: 42px;
+    padding-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown[inert] {
+    transition-delay: 0s;
+  }
+}

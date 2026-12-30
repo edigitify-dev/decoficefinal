@@ -358,12 +358,6 @@
   opacity: 1;
 }
 
-@media (min-width: 768px) {
-  .hero > header {
-    height: 4.5833vw;
-  }
-}
-
 @media (max-width: 767px) {
   .page {
     --farmhouse-heading: clamp(30px, 7.5vw, 46px);

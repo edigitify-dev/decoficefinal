@@ -328,8 +328,8 @@ test("enquiry API rejects malformed submissions before delivery", async ({ reque
 test("mobile navigation works and the page has no horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const toggle = page.locator(".menu-toggle");
-  await toggle.click();
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  const toggle = page.locator('button[aria-controls="main-navigation"]');
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await page
     .getByRole("navigation", { name: "Main navigation" })

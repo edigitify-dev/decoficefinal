@@ -730,10 +730,6 @@
 }
 
 @media (min-width: 768px) {
-  .hero > header {
-    height: 4.8958vw;
-  }
-
   .timeline {
     --timeline-height: 53.0738vw;
     --timeline-align: start;

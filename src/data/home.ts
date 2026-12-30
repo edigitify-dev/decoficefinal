@@ -1,13 +1,5 @@
 import { assets } from "@/config/assets";
 
-export const navigation = [
-  { label: "Projects", href: "/projects" },
-  { label: "Real Estate Solution", href: "#locations" },
-  { label: "About Us", href: "/about-us" },
-  { label: "Start Your Project", href: "#contact" },
-  { label: "Blog", href: "/blog" },
-] as const;
-
 export const statistics = [
   { value: "228+", label: "Projects Delivered" },
   { value: "180+", label: "Clients Served" },

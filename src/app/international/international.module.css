@@ -8,22 +8,6 @@
   color: var(--foreground);
 }
 
-.page header nav.international-navigation {
-  position: absolute;
-  inset: 80px 16px auto;
-  display: none;
-  gap: 0;
-  border: 1px solid #ffffff26;
-  border-radius: 12px;
-  padding: 12px 24px;
-  background: #111213f2;
-  font-size: 16px;
-  line-height: 1.4;
-}
-.page header nav.international-navigation.is-open {
-  display: grid;
-}
-
 .hero {
   display: flex;
   min-height: 63.45vw;
@@ -343,57 +327,6 @@
 .region > p:last-child {
   font-size: 1.1111vw;
   line-height: 1.4;
-}
-
-@media (min-width: 600px) {
-  .page header {
-    height: 4.2vw;
-    padding: 0 var(--page-inset);
-    gap: 0;
-  }
-  .page header img {
-    width: 2.7083vw;
-    height: auto;
-  }
-  .page header nav {
-    position: static;
-    display: flex;
-    align-items: center;
-    gap: 2.5vw;
-    background: transparent;
-    border: 0;
-    padding: 0;
-    font-size: 1.1111vw;
-  }
-  .page header nav.international-navigation {
-    position: static;
-    display: flex;
-    align-items: center;
-    gap: 2.5vw;
-    border: 0;
-    padding: 0;
-    background: transparent;
-    font-size: 1.1111vw;
-    line-height: inherit;
-  }
-  .page header nav > a,
-  .page header summary {
-    padding: 0;
-  }
-  .page header details > div {
-    position: absolute;
-    top: 100%;
-    margin-top: 0.6vw;
-  }
-  .page header > a:last-of-type {
-    height: 3.3333vw;
-    padding: 0 1.9444vw;
-    margin: 0;
-    font-size: 1.1111vw;
-  }
-  .page header > button {
-    display: none;
-  }
 }
 
 @media (max-width: 599px) {

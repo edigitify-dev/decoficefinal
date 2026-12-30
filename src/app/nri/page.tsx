@@ -25,23 +25,6 @@ export const metadata: Metadata = {
     "Architecture, interiors and turnkey home construction in India for NRIs, with a dedicated project manager and weekly site updates.",
 };
 
-const navigation = [
-  {
-    label: "What We Do",
-    href: "/#services",
-    links: [
-      { label: "Services", href: "/#services" },
-      { label: "Disciplines", href: "/#disciplines" },
-      { label: "Farmhouses", href: "/farmhouse" },
-      { label: "For NRIs", href: "/nri" },
-      { label: "International", href: "/international" },
-    ],
-  },
-  { label: "Projects", href: "/projects" },
-  { label: "About Us", href: "/about-us" },
-  { label: "Career", href: "/career" },
-] as const;
-
 const steps = [
   {
     title: "Discovery call",
@@ -122,12 +105,7 @@ export default function NriPage() {
               className={styles.frameImage}
             />
           )}
-          <SiteHeader
-            appearance="about"
-            navigationItems={navigation}
-            sectionBaseHref="/"
-            contactHref="/contact-us"
-          />
+          <SiteHeader />
           <p className={styles.eyebrow}>
             Home construction in India for NRIs and Indians living abroad
           </p>

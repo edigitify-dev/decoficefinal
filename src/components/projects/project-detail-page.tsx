@@ -22,10 +22,10 @@ export function ProjectDetailPage({ project }: { project: ProjectDetail }) {
       >
         Skip to content
       </a>
-      <SiteHeader appearance="light" sectionBaseHref="/" activeHref="/projects" />
+      <SiteHeader appearance="light" />
       <main
         id="main-content"
-        className="px-(--gutter) pt-32 pb-16 sm:pt-[11.666667vw] sm:pb-[5.555556vw]"
+        className="px-(--gutter) pt-32 pb-16 md:pt-[11.666667vw] sm:pb-[5.555556vw]"
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-[2.777778vw]">
           <h1 className="font-cormorant text-[clamp(44px,10.5vw,64px)] leading-[1.1] font-bold sm:text-[6.666667vw]">

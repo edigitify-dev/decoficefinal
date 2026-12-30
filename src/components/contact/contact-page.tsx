@@ -61,7 +61,7 @@ export function ContactPage({
             <Image src={heroImage} alt="" fill preload sizes="100vw" className={styles.heroImage} />
           )}
         </div>
-        <SiteHeader sectionBaseHref="/" appearance="about" contactHref="#meeting" />
+        <SiteHeader />
       </section>
 
       <main id="main-content">

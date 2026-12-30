@@ -118,8 +118,8 @@ test("contact sections fit desktop, tablet and mobile with a working mobile menu
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.getByRole("button", { name: "Open navigation" }).click();
   await page
-    .getByRole("navigation", { name: "Main navigation" })
-    .getByRole("link", { name: "Start Your Project" })
+    .locator("header")
+    .getByRole("link", { name: "Contact Us", exact: true })
     .click();
   await expect(page).toHaveURL(/\/contact-us#meeting$/);
   await expect(page.getByRole("button", { name: "Open navigation" })).toHaveAttribute(

@@ -16,21 +16,6 @@ export const metadata: Metadata = {
     "Bespoke private residences, boutique hotels and resorts across Asia, the Middle East, Europe and the West.",
 };
 
-const navigation = [
-  {
-    label: "What We Do",
-    href: "/#services",
-    links: [
-      { label: "Services", href: "/#services" },
-      { label: "Disciplines", href: "/#disciplines" },
-      { label: "International", href: "/international" },
-    ],
-  },
-  { label: "Projects", href: "/projects" },
-  { label: "About Us", href: "/about-us" },
-  { label: "Career", href: "/career" },
-];
-
 const regions = [
   {
     label: "Middle East",
@@ -61,12 +46,7 @@ export default function InternationalPage() {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      <SiteHeader
-        navigationItems={navigation}
-        appearance="international"
-        sectionBaseHref="/"
-        contactHref="/contact-us"
-      />
+      <SiteHeader />
       <main id="main-content">
         <section className={styles.hero} aria-labelledby="international-title">
           <h1 id="international-title">

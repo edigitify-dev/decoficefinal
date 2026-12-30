@@ -87,7 +87,7 @@ export function CareerPage() {
               className={styles.photograph}
             />
           </div>
-          <SiteHeader sectionBaseHref="/" appearance="about" />
+          <SiteHeader />
 
           <div className={styles.heroContent}>
             <p className={styles.eyebrow}>Now Inviting Applications</p>

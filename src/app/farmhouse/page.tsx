@@ -22,21 +22,6 @@ export const metadata: Metadata = {
 };
 
 const contactHref = "/contact-us#meeting";
-const navigation = [
-  {
-    label: "What We Do",
-    href: "/#services",
-    links: [
-      { label: "Services", href: "/#services" },
-      { label: "Disciplines", href: "/#disciplines" },
-      { label: "Farmhouses", href: "/farmhouse" },
-      { label: "International", href: "/international" },
-    ],
-  },
-  { label: "Projects", href: "/projects" },
-  { label: "About Us", href: "/about-us" },
-  { label: "Career", href: "/career" },
-] as const;
 
 const farmhouseStats = [
   statistics[0],
@@ -122,12 +107,7 @@ export default function FarmhousePage() {
               className={styles.heroImage}
             />
           )}
-          <SiteHeader
-            appearance="about"
-            navigationItems={navigation}
-            sectionBaseHref="/"
-            contactHref="/contact-us"
-          />
+          <SiteHeader />
           <div className={styles.heroCopy}>
             <p className={styles.heroLabel}>
               Luxury farmhouse architects in Delhi NCR &amp; across India

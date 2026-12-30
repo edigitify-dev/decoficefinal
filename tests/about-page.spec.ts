@@ -70,7 +70,7 @@ test("About navigation and story link work on mobile", async ({ page }) => {
   await expect(page).toHaveURL(/\/about-us#our-story$/);
   await expect(
     page.locator("header").getByRole("link", { name: "Contact Us", exact: true }),
-  ).toHaveAttribute("href", "#contact");
+  ).toHaveAttribute("href", "/contact-us");
 });
 
 test("promise panels animate their height and respect reduced motion", async ({ page }) => {

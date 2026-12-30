@@ -53,12 +53,7 @@ export function AboutPage({ heroImage, storyImage, promiseImage, growthImage }: 
             )}
             <div className="absolute inset-0 bg-[linear-gradient(180deg,#0008,#0000_80%)]" />
           </div>
-          <SiteHeader
-            sectionBaseHref="/"
-            contactHref="#contact"
-            activeHref="/about-us"
-            appearance="about"
-          />
+          <SiteHeader />
           <div className="relative px-6 pt-[180px] text-center md:pt-[15.625vw]">
             <p className="text-[11px] leading-normal tracking-[0.15em] uppercase md:text-[clamp(8px,0.833333vw,16px)]">
               About Decofice
