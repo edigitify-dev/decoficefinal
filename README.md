@@ -66,6 +66,10 @@ Copy `.env.example` to `.env.local` and set `ENQUIRY_WEBHOOK_URL` to a trusted H
 
 The API validates inputs and only shows success after the delivery endpoint responds successfully. Without an endpoint, it returns an unavailable message; it does not pretend to send an enquiry. Restart the dev server after changing environment variables.
 
+## Contact bookings
+
+The contact page embeds the public [Decofice 30-minute consultation](https://cal.com/decofice-consult/30min). Cal.com manages availability, booking, and confirmations from the event settings. The inline embed requires only the public event link. The event path is set in `src/components/contact/meeting-scheduler.tsx`.
+
 ## Verification
 
 ```sh

@@ -42,13 +42,7 @@ const contactTeams = [
   },
 ] as const;
 
-export function ContactPage({
-  initialDate,
-  heroImage,
-}: {
-  initialDate: string;
-  heroImage?: string;
-}) {
+export function ContactPage({ heroImage }: { heroImage?: string }) {
   return (
     <div className={styles.page}>
       <section className={styles.hero} aria-label="Contact Decofice">
@@ -69,7 +63,7 @@ export function ContactPage({
             with our architects. Book a convenient time below or connect directly with the right
             team.
           </p>
-          <MeetingScheduler initialDate={initialDate} />
+          <MeetingScheduler />
         </section>
 
         <section

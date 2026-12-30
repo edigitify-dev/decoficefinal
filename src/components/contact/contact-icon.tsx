@@ -1,4 +1,4 @@
-type ContactIconName = "mail" | "phone" | "whatsapp" | "clock" | "globe" | "previous" | "next";
+type ContactIconName = "mail" | "phone" | "whatsapp" | "clock";
 
 export function ContactIcon({ name }: { name: ContactIconName }) {
   return (
@@ -34,15 +34,6 @@ export function ContactIcon({ name }: { name: ContactIconName }) {
           <path d="M12 7v5l3 2" />
         </>
       )}
-      {name === "globe" && (
-        <>
-          <circle cx="12" cy="12" r="9" />
-          <ellipse cx="12" cy="12" rx="4" ry="9" />
-          <path d="M3 12h18" />
-        </>
-      )}
-      {name === "previous" && <path d="m14 7-5 5 5 5" />}
-      {name === "next" && <path d="m10 7 5 5-5 5" />}
     </svg>
   );
 }
