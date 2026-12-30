@@ -16,6 +16,7 @@ const statement =
   "Decofice designs and builds bespoke luxury homes across 18 Indian cities for NRIs and Indians abroad, offering dedicated project management, " +
   "regular progress updates, verified milestone payments and local approvals for a seamless turnkey experience.";
 const words = statement.split(" ");
+const letterCount = Array.from(statement).filter((character) => character !== " ").length;
 const metrics = [
   statistics[0],
   statistics[1],
@@ -25,7 +26,12 @@ const metrics = [
 export function NriOverview() {
   const trackRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const highlightedWords = useScrollSequence({ trackRef, panelRef, steps: words.length + 1 });
+  const highlightedLetters = useScrollSequence({
+    trackRef,
+    panelRef,
+    steps: letterCount + 1,
+  });
+  let letterIndex = 0;
 
   return (
     <section ref={trackRef} className={styles.overview} aria-label="Building in India from abroad">
@@ -41,9 +47,18 @@ export function NriOverview() {
             {words.map((word, index) => (
               <Fragment key={`${word}-${index}`}>
                 {index > 0 && " "}
-                <span className={styles.overviewWord} data-highlighted={index < highlightedWords}>
-                  {word}
-                </span>
+                {Array.from(word).map((letter, characterIndex) => {
+                  const currentLetterIndex = letterIndex++;
+                  return (
+                    <span
+                      key={`${characterIndex}-${letter}`}
+                      className={styles.overviewLetter}
+                      data-highlighted={currentLetterIndex < highlightedLetters}
+                    >
+                      {letter}
+                    </span>
+                  );
+                })}
               </Fragment>
             ))}
           </span>

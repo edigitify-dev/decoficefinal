@@ -22,7 +22,7 @@ export function PrinciplesSection() {
         {principles.map(({ number, title, description, image, alt }, index) => (
           <article
             key={number}
-            className={`relative isolate flex min-h-[320px] items-end overflow-hidden bg-ink text-paper md:min-h-0 md:aspect-[612/411] ${index === 0 ? "md:col-span-2 md:aspect-[1248/411]" : ""}`}
+            className={`relative isolate flex min-h-[320px] items-end overflow-hidden rounded-3xl bg-ink text-paper md:min-h-0 md:aspect-[612/411] md:rounded-[1.666667vw] ${index === 0 ? "md:col-span-2 md:aspect-[1248/411]" : ""}`}
           >
             <Image
               src={image}

@@ -52,14 +52,25 @@ export function PromiseSection({ image }: { image?: string }) {
         {promises.map(({ title, description }, index) => {
           const isActive = activeIndex === index;
           return (
-            <div key={title}>
+            <div
+              key={title}
+              onMouseEnter={() => setActiveIndex(index)}
+              onMouseLeave={(event) => {
+                if (!event.currentTarget.contains(document.activeElement)) {
+                  setActiveIndex((currentIndex) =>
+                    currentIndex === index ? null : currentIndex,
+                  );
+                }
+              }}
+            >
               <h3>
                 <button
                   type="button"
                   id={`promise-trigger-${index}`}
                   aria-expanded={isActive}
                   aria-controls={`promise-panel-${index}`}
-                  onClick={() => setActiveIndex(isActive ? null : index)}
+                  onFocus={() => setActiveIndex(index)}
+                  onClick={() => setActiveIndex(index)}
                   className={`flex w-full items-baseline gap-3 text-left font-sora font-bold transition-colors duration-500 ease-in-out hover:text-ink motion-reduce:transition-none md:gap-[1.666667vw] ${isActive ? "text-ink" : "text-[#b6b6b6]"}`}
                 >
                   <span className="shrink-0 text-[28px] leading-[1.25] md:text-[clamp(20px,2.222222vw,42px)]">

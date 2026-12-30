@@ -80,6 +80,10 @@
   color: #86e5af;
 }
 
+.workSteps button[aria-current="step"] {
+  color: #86e5af;
+}
+
 .workRuler {
   display: flex;
   justify-content: space-between;
@@ -91,6 +95,7 @@
   width: 1px;
   height: 50%;
   background: #25975b38;
+  transition: background-color 250ms ease-out;
 }
 
 .workRuler [data-major] {
@@ -98,7 +103,7 @@
   background: #25975b44;
 }
 
-.workRuler [data-active] {
+.workRuler [data-complete] {
   background: var(--brand);
 }
 
@@ -109,6 +114,18 @@
   min-height: 8.3333vw;
   margin-top: 0.9722vw;
   transform: translateX(-1.8056vw);
+  animation: work-step-reveal 250ms ease-out both;
+}
+
+@keyframes work-step-reveal {
+  from {
+    opacity: 0.45;
+    translate: 0 5px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 .workCopy h3 {
@@ -169,7 +186,12 @@
   }
 
   .workRuler {
-    display: none;
+    height: 20px;
+    margin-top: 8px;
+  }
+
+  .workRuler [data-major] {
+    height: 100%;
   }
 
   .workCopy {
@@ -188,5 +210,15 @@
     margin-top: 6px;
     font-size: 14px;
     line-height: 1.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workRuler span {
+    transition: none;
+  }
+
+  .workCopy {
+    animation: none;
   }
 }

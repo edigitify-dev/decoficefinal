@@ -132,11 +132,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .overviewWord {
+  .overviewLetter {
     transition: color 300ms ease;
   }
 
-  .overviewWord[data-highlighted="false"] {
+  .overviewLetter[data-highlighted="false"] {
     color: #d6d6d6;
   }
 }

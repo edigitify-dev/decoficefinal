@@ -74,11 +74,13 @@ export function WorkTimeline({
                 key={index}
                 data-major={index % ticksPerStep === 0 || undefined}
                 data-active={index === activeStep * ticksPerStep || undefined}
+                data-complete={index <= activeStep * ticksPerStep || undefined}
               />
             ))}
           </div>
           <div
             id={`${id}-step-details`}
+            key={activeStep}
             className={styles.workCopy}
             style={{ "--active-step": activeStep } as CSSProperties}
             aria-live="polite"

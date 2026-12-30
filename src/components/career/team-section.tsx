@@ -7,15 +7,17 @@ import styles from "./career-page.module.css";
 const statement =
   "Everyone here knows the projects, the clients and each other. That closeness keeps the standard high, and lets a good idea travel from one desk to the next in an afternoon.";
 const words = statement.split(" ");
+const letterCount = Array.from(statement).filter((character) => character !== " ").length;
 
 export function CareerTeamSection() {
   const trackRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const highlightedWords = useScrollSequence({
+  const highlightedLetters = useScrollSequence({
     trackRef,
     panelRef,
-    steps: words.length + 1,
+    steps: letterCount + 1,
   });
+  let letterIndex = 0;
 
   return (
     <section
@@ -32,12 +34,20 @@ export function CareerTeamSection() {
             {words.map((word, index) => (
               <Fragment key={`${index}-${word}`}>
                 {index > 0 && " "}
-                <span
-                  className={styles.teamWord}
-                  data-highlighted={index < highlightedWords ? "true" : "false"}
-                >
-                  {word}
-                </span>
+                {Array.from(word).map((letter, characterIndex) => {
+                  const currentLetterIndex = letterIndex++;
+                  return (
+                    <span
+                      key={`${characterIndex}-${letter}`}
+                      className={styles.teamLetter}
+                      data-highlighted={
+                        currentLetterIndex < highlightedLetters ? "true" : "false"
+                      }
+                    >
+                      {letter}
+                    </span>
+                  );
+                })}
               </Fragment>
             ))}
           </span>

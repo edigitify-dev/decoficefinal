@@ -39,6 +39,9 @@ export function FarmhouseServices() {
   return (
     <>
       <ServicesSection
+        background="light"
+        architectureRises={false}
+        constructionLabel="CONSTRUCTION"
         heading={
           <>
             <span>Every Discipline Under</span>
