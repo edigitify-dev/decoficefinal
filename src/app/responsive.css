@@ -54,35 +54,6 @@
     width: max-content;
     margin-top: 32px;
   }
-  .contact-tag {
-    padding: 0.3em 0.8em;
-    font-size: clamp(16px, 2.2vw, 30px);
-    line-height: 1.4;
-  }
-}
-
-/* Contact: text on the left, pills stay in their own area on the right */
-@media (min-width: 768px) {
-  .contact-section {
-    display: flex;
-    align-items: center;
-    height: auto;
-    min-height: min(920px, 100svh);
-  }
-  .contact-content {
-    width: 44%;
-    padding-block: 96px;
-  }
-  .contact-content .display-heading {
-    line-height: 1.15;
-  }
-  .contact-tags {
-    left: 52%;
-    overflow: hidden;
-  }
-  .contact-tag {
-    font-size: clamp(16px, 2.1vw, 32px);
-  }
 }
 
 /* Project cards: show all of them instead of a sideways scroll */
