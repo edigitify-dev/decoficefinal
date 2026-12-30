@@ -8,11 +8,32 @@ import { assets } from "@/config/assets";
 import styles from "./site-header.module.css";
 
 const serviceLinks = [
-  { label: "Services", href: "/#services" },
-  { label: "Disciplines", href: "/#disciplines" },
-  { label: "Farmhouses", href: "/farmhouse" },
-  { label: "For NRIs", href: "/nri" },
-  { label: "International", href: "/international" },
+  {
+    label: "Residential",
+    description: "Luxury villas, kothis and farmhouses",
+    href: "https://www.decofice.com/residential",
+  },
+  {
+    label: "Resorts & Hotels",
+    description: "Resorts and boutique hotels",
+    href: "https://resort.decofice.com",
+  },
+  { label: "For NRIs", description: "Build in India from abroad", href: "/nri" },
+  {
+    label: "Commercial",
+    description: "Offices and retail, design and build",
+    href: "https://commercial.decofice.com",
+  },
+  {
+    label: "Weekend Homes",
+    description: "Homes in the hills and countryside",
+    href: "/farmhouse",
+  },
+  {
+    label: "International",
+    description: "Design consultation worldwide",
+    href: "/international",
+  },
 ] as const;
 
 const mainLinks = [
@@ -106,7 +127,7 @@ function NavigationHeader({ pathname }: { pathname: string }) {
     <header
       data-scroll-state={scrollState}
       data-menu-open={menuOpen ? "" : undefined}
-      className={`${styles.header} fixed inset-x-0 top-0 z-40 flex h-20 items-center justify-between gap-5 px-6 py-4 md:h-[4.8958vw] md:gap-0 md:px-[7.361111vw] md:py-[1.111111vw] ${isLight ? "text-ink" : "text-paper"}`}
+      className={`${styles.header} fixed inset-x-0 top-0 z-40 flex h-20 items-center justify-between gap-5 px-6 py-4 md:h-[4.8958vw] md:gap-0 md:px-[7.361111vw] md:py-0 ${isLight ? "text-ink" : "text-paper"}`}
     >
       <Link
         href="/#main-content"
@@ -145,11 +166,11 @@ function NavigationHeader({ pathname }: { pathname: string }) {
       <nav
         id="main-navigation"
         aria-label="Main navigation"
-        className={`absolute inset-x-4 top-20 max-h-[min(400px,calc(100dvh-96px))] overflow-y-auto rounded-xl border border-white/15 bg-ink/95 p-6 text-left font-open-sans text-base leading-[1.375] text-paper md:static md:flex md:max-h-none md:items-center md:gap-[2.5vw] md:overflow-visible md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-[1.111111vw] md:text-inherit ${menuOpen ? "grid" : "hidden"}`}
+        className={`absolute inset-x-4 top-20 max-h-[calc(100dvh-96px)] overflow-y-auto rounded-xl border border-white/15 bg-ink/95 p-6 text-left font-open-sans text-base leading-[1.375] text-paper md:static md:flex md:max-h-none md:items-center md:gap-[2.5vw] md:self-stretch md:overflow-visible md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-[1.111111vw] md:text-inherit ${menuOpen ? "grid" : "hidden"}`}
       >
         <div
           ref={servicesMenu}
-          className="relative"
+          className="md:self-stretch"
           onPointerEnter={(event) => {
             if (canHover(event.pointerType)) setServicesOpen(true);
           }}
@@ -167,7 +188,7 @@ function NavigationHeader({ pathname }: { pathname: string }) {
           <button
             ref={servicesTrigger}
             type="button"
-            className="flex w-full items-center gap-2 py-3.5 md:py-0"
+            className="flex w-full items-center gap-2 py-3.5 md:h-full md:gap-[1.11vw] md:py-0"
             aria-expanded={servicesOpen}
             aria-controls="what-we-do-navigation"
             onClick={(event) => {
@@ -184,16 +205,22 @@ function NavigationHeader({ pathname }: { pathname: string }) {
           </button>
           <div id="what-we-do-navigation" className={styles.dropdown} inert={!servicesOpen}>
             <ul className={styles.dropdownSurface}>
-              {serviceLinks.map(({ label, href }) => (
+              {serviceLinks.map(({ label, description, href }, index) => (
                 <li key={href}>
                   <Link
                     href={href}
                     aria-current={activeHref === href ? "page" : undefined}
+                    aria-labelledby={`service-label-${index}`}
+                    aria-describedby={`service-description-${index}`}
                     className={styles.dropdownLink}
                     onClick={closeNavigation}
                   >
-                    {label}
-                    <span aria-hidden="true">→</span>
+                    <span id={`service-label-${index}`} className={styles.serviceLabel}>
+                      {label}
+                    </span>
+                    <span id={`service-description-${index}`} className={styles.serviceDescription}>
+                      {description}
+                    </span>
                   </Link>
                 </li>
               ))}

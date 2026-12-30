@@ -19,8 +19,8 @@
 .chevron {
   width: 0.45em;
   height: 0.45em;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
   transform: translateY(-25%) rotate(45deg);
   transition: transform 180ms ease;
 }
@@ -30,49 +30,44 @@
 }
 
 .dropdownSurface {
-  padding: 6px;
-  border: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
-  border-top-color: var(--brand);
-  border-radius: 14px;
-  background: var(--background);
-  box-shadow: 0 14px 36px color-mix(in srgb, var(--foreground) 26%, transparent);
-  color: var(--foreground);
+  display: grid;
+  gap: 16px;
+  border-radius: 12px;
+  background: rgb(17 22 29 / 72%);
+  padding: 16px;
+  color: var(--background);
+  font-family: var(--font-sans);
 }
 
 .dropdownLink {
-  display: flex;
-  min-height: 36px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  border-radius: 8px;
-  padding: 7px 10px;
-  font-size: 14px;
-  transition:
-    background-color 160ms ease,
-    color 160ms ease;
+  display: grid;
+  gap: 4px;
+  border-radius: 4px;
 }
 
-.dropdownLink > span {
-  color: color-mix(in srgb, var(--brand) 70%, var(--foreground));
-  opacity: 0.55;
-  transition:
-    opacity 160ms ease,
-    translate 160ms ease;
+.serviceLabel {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.33;
 }
 
-.dropdownLink:is(:hover, :focus-visible, [aria-current="page"]) {
-  background-color: color-mix(in srgb, var(--brand) 12%, var(--background));
+.serviceDescription {
+  font-size: 0.875rem;
+  line-height: 1.375;
 }
 
-.dropdownLink:is(:hover, :focus-visible) > span {
-  opacity: 1;
-  translate: 2px 0;
+.dropdownLink:is(:hover, :focus-visible, [aria-current="page"]) .serviceLabel {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 @media (width < 48rem) {
   .dropdown[inert] {
     display: none;
+  }
+
+  .dropdownSurface {
+    background: rgb(255 255 255 / 6%);
   }
 }
 
@@ -80,16 +75,23 @@
   .dropdown {
     position: absolute;
     z-index: 1;
-    inset: 100% auto auto -14px;
-    width: 232px;
-    padding-top: 12px;
+    inset: 100% auto auto 50%;
+    width: clamp(44rem, 63.2vw, 72rem);
+    max-width: calc(100% - 3rem);
+    translate: -50% 0;
     transition:
       opacity 200ms ease-out,
       visibility 0s;
   }
 
   .dropdownSurface {
-    padding: 8px;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: clamp(1.25rem, 2.2vw, 2.5rem) 1rem;
+    max-height: calc(100dvh - 4.8958vw - 1rem);
+    overflow-y: auto;
+    padding: clamp(1.5rem, 3.75vw, 4rem) clamp(1.25rem, 2.083333vw, 2.5rem);
+    backdrop-filter: blur(12px);
     transition: translate 200ms cubic-bezier(0.2, 0.7, 0.3, 1);
   }
 
@@ -107,8 +109,15 @@
   }
 
   .dropdownLink {
-    min-height: 42px;
-    padding-inline: 12px;
+    gap: clamp(0.25rem, 0.416667vw, 0.5rem);
+  }
+
+  .serviceLabel {
+    font-size: clamp(1rem, 1.25vw, 1.375rem);
+  }
+
+  .serviceDescription {
+    font-size: clamp(0.875rem, 1.111111vw, 1.25rem);
   }
 }
 

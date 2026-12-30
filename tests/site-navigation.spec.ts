@@ -13,11 +13,12 @@ const routes = [
 ];
 
 const links = [
-  ["Services", "/#services"],
-  ["Disciplines", "/#disciplines"],
-  ["Farmhouses", "/farmhouse"],
-  ["For NRIs", "/nri"],
-  ["International", "/international"],
+  ["Residential", "https://www.decofice.com/residential", "Luxury villas, kothis and farmhouses"],
+  ["Resorts & Hotels", "https://resort.decofice.com", "Resorts and boutique hotels"],
+  ["For NRIs", "/nri", "Build in India from abroad"],
+  ["Commercial", "https://commercial.decofice.com", "Offices and retail, design and build"],
+  ["Weekend Homes", "/farmhouse", "Homes in the hills and countryside"],
+  ["International", "/international", "Design consultation worldwide"],
   ["Projects", "/projects"],
   ["About Us", "/about-us"],
   ["Career", "/career"],
@@ -44,9 +45,11 @@ for (const width of [1440, 390]) {
         await nav.getByRole("button", { name: "What We Do" }).press("Enter");
         const navLinks = nav.getByRole("link");
         await expect(navLinks).toHaveCount(links.length);
-        for (const [index, [label, href]] of links.entries()) {
-          await expect(navLinks.nth(index)).toHaveAccessibleName(label);
-          await expect(navLinks.nth(index)).toHaveAttribute("href", href);
+        for (const [index, [label, href, description]] of links.entries()) {
+          const link = navLinks.nth(index);
+          await expect(link).toHaveAccessibleName(label);
+          await expect(link).toHaveAttribute("href", href);
+          if (description) await expect(link).toHaveAccessibleDescription(description);
         }
         await expect(
           page.locator("header").getByRole("link", { name: "Contact Us", exact: true }),
@@ -104,17 +107,19 @@ test("the desktop dropdown opens on hover and stays open while moving to a link"
   await page.goto("/nri");
   const nav = page.getByRole("navigation", { name: "Main navigation" });
   const trigger = nav.getByRole("button", { name: "What We Do" });
-  const link = nav.getByRole("link", { name: "Services", exact: true });
+  const link = nav.getByRole("link", { name: "Residential", exact: true });
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await trigger.hover();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
-  const pageBackground = await page.locator("body").evaluate((body) => {
-    return getComputedStyle(body).backgroundColor;
+  const panel = nav.locator("#what-we-do-navigation > ul");
+  await expect(panel).toHaveCSS("backdrop-filter", "blur(12px)");
+  const layout = await panel.evaluate((element) => {
+    const { left, right } = element.getBoundingClientRect();
+    const rows = Array.from(element.children, (item) => item.getBoundingClientRect().top);
+    return { left, rightGutter: innerWidth - right, rows: [...new Set(rows)] };
   });
-  await expect(nav.locator("#what-we-do-navigation > ul")).toHaveCSS(
-    "background-color",
-    pageBackground,
-  );
+  expect(layout.left).toBeCloseTo(layout.rightGutter, 0);
+  expect(layout.rows).toHaveLength(2);
   await link.hover();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   await nav.getByRole("link", { name: "Projects", exact: true }).hover();
