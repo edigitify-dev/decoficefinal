@@ -4,6 +4,7 @@ import { ContactSection } from "@/components/home/sections/contact-section";
 import { ArrowUp } from "@/components/ui/button-link";
 import { PromiseSection } from "./promise-section";
 import { GrowthSection } from "./growth-section";
+import { MeetTheTeamSection } from "./meet-the-team-section";
 import { TeamsSection } from "./teams-section";
 import { PrinciplesSection } from "./principles-section";
 import { ResponsibilitySection } from "./responsibility-section";
@@ -157,6 +158,7 @@ export function AboutPage({ heroImage, storyImage, promiseImage, growthImage }: 
         </section>
         <PromiseSection image={promiseImage} />
         <GrowthSection image={growthImage} />
+        <MeetTheTeamSection />
         <TeamsSection />
         <PrinciplesSection />
         <ResponsibilitySection />

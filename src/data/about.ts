@@ -53,27 +53,6 @@ export const principles = [
   },
 ] as const;
 
-export const environmentalGoals = [
-  {
-    value: "40%",
-    label: "Target by 2030",
-    title: "Fewer site pollutants",
-    description: "Through low-emission materials and careful control of dust and fumes on site.",
-  },
-  {
-    value: "25%",
-    label: "Target by 2030",
-    title: "Less water used",
-    description: "Through efficient site practices, water reuse and water-saving fixtures.",
-  },
-  {
-    value: "50%",
-    label: "Target by 2030",
-    title: "Less material wasted",
-    description: "Through precise quantity planning, reuse and recycling.",
-  },
-] as const;
-
 export const peopleInitiatives = [
   {
     value: "76",

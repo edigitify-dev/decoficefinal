@@ -1,4 +1,4 @@
-import { environmentalGoals, peopleInitiatives } from "@/data/about";
+import { peopleInitiatives } from "@/data/about";
 import { AboutSectionHeading } from "./section-heading";
 
 type ResponsibilityItem = {
@@ -51,13 +51,6 @@ export function ResponsibilitySection() {
       </AboutSectionHeading>
 
       <div className="mt-10 md:mt-[5.555556vw]">
-        <h3 className="text-2xl leading-[1.3] font-bold md:text-[clamp(14px,1.666667vw,32px)]">
-          Building with less, by 2030
-        </h3>
-        <ResponsibilityCards items={environmentalGoals} />
-      </div>
-
-      <div className="mt-12 md:mt-[5.555556vw]">
         <h3 className="text-2xl leading-[1.3] font-bold md:text-[clamp(14px,1.666667vw,32px)]">
           Investing in the people who build
         </h3>

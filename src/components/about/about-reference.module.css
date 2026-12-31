@@ -1,0 +1,224 @@
+.team {
+  --reference-green: #1c7046;
+  background: var(--background);
+  color: var(--foreground);
+  border-block-start: 1px solid #e1e8e3;
+}
+
+.team {
+  position: relative;
+}
+
+.teamPanel {
+  padding-block: clamp(40px, 6vw, 64px);
+}
+
+.teamLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.teamClosing {
+  margin-top: 26px;
+}
+
+.blueprint {
+  position: relative;
+  display: block;
+  padding: 14px;
+  border: 1px solid #d5e0d9;
+  border-radius: 20px;
+  background: #fff;
+  background-image:
+    linear-gradient(#23995a12 1px, transparent 1px),
+    linear-gradient(90deg, #23995a12 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.blueprint svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.planLines {
+  fill: none;
+  stroke: #243d35;
+  stroke-linecap: round;
+}
+
+.annotation {
+  fill: currentColor;
+}
+
+.leader {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.noteRole {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.noteText,
+.noteAnswer {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.noteAnswer {
+  color: var(--reference-green);
+  fill: currentColor;
+  font-size: 12px;
+}
+
+.sheetLabel,
+.planLinkText {
+  position: absolute;
+  bottom: 17px;
+  font-weight: 600;
+}
+
+.sheetLabel {
+  left: 24px;
+  color: #53625a;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.planLinkText {
+  right: 22px;
+  color: var(--reference-green);
+  font-size: 13px;
+}
+
+.blueprint:focus-visible {
+  outline-color: var(--reference-green);
+}
+
+.notes {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 901px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .team::after {
+    display: block;
+    height: 140svh;
+    content: "";
+  }
+
+  .teamPanel {
+    position: sticky;
+    top: 0;
+    display: grid;
+    min-height: 88svh;
+    align-content: center;
+    padding-block: clamp(64px, 8svh, 80px) 24px;
+  }
+
+  .team[data-plan-ready] .planLines > * {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--plan-draw, 0));
+  }
+
+  .team[data-plan-ready] .annotation {
+    --note-reveal: clamp(0, (var(--plan-progress, 0) - var(--note-start)) * 100, 1);
+    opacity: var(--note-reveal);
+    transition: opacity 450ms ease;
+  }
+
+  .team[data-plan-ready] .leader {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--note-reveal));
+    transition: stroke-dashoffset 700ms ease;
+  }
+
+  .teamClosing,
+  .planLinkText {
+    transition:
+      opacity 450ms ease,
+      transform 450ms ease;
+  }
+
+  .team[data-plan-ready]:not([data-plan-finished]) .teamClosing:not(:focus-within),
+  .team[data-plan-ready]:not([data-plan-finished]) .blueprint:not(:focus-visible) .planLinkText {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .teamLayout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .annotation,
+  .sheetLabel {
+    display: none;
+  }
+
+  .planLinkText {
+    position: static;
+    display: block;
+    margin: 8px 10px 4px;
+  }
+
+  .notes {
+    position: static;
+    display: grid;
+    width: auto;
+    height: auto;
+    gap: 12px;
+    margin-top: 18px;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .notes li {
+    padding: 4px 0 4px 14px;
+    border-inline-start: 2px solid currentColor;
+  }
+
+  .notes p {
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .team[data-mobile-motion] .blueprint .planLines > * {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1600ms ease-out;
+  }
+
+  .team[data-mobile-motion] .blueprint[data-entered] .planLines > * {
+    stroke-dashoffset: 0;
+  }
+
+  .team[data-mobile-motion] .notes li {
+    transition:
+      opacity 500ms ease,
+      transform 500ms ease;
+  }
+
+  .team[data-mobile-motion] .notes li:not([data-entered]) {
+    transform: translateX(-8px);
+    opacity: 0;
+  }
+}

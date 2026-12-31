@@ -6,7 +6,7 @@ export function PrinciplesSection() {
     <section
       id="our-principles"
       aria-labelledby="principles-title"
-      className="px-(--gutter) pt-16 md:pt-[6.25vw]"
+      className="scroll-mt-24 px-(--gutter) pt-16 md:pt-[6.25vw]"
     >
       <h2
         id="principles-title"
