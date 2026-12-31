@@ -287,7 +287,7 @@
 }
 
 .page .servicesIntro {
-  height: 220dvh;
+  height: calc(220dvh + 100dvh * var(--services-final-hold, 0));
   margin-top: 0;
 }
 

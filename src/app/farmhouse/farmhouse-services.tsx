@@ -30,7 +30,7 @@ const services = [
   },
 ] as const;
 
-export function FarmhouseServices() {
+export function FarmhouseServices({ holdFinalFrame = false }: { holdFinalFrame?: boolean }) {
   const id = useId();
   const [selected, setSelected] = useState<number | null>(1);
   const [hovered, setHovered] = useState<number | null>(null);
@@ -42,6 +42,7 @@ export function FarmhouseServices() {
         background="light"
         architectureRises={false}
         constructionLabel="CONSTRUCTION"
+        holdFinalFrame={holdFinalFrame}
         heading={
           <>
             <span>Every Discipline Under</span>

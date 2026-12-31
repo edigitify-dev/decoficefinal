@@ -18,7 +18,7 @@ type ServicesSectionProps = {
   background?: "dark" | "light";
   architectureRises?: boolean;
   constructionLabel?: string;
-  finalHoldFraction?: number;
+  holdFinalFrame?: boolean;
 };
 
 export function ServicesSection({
@@ -30,12 +30,13 @@ export function ServicesSection({
   background = "dark",
   architectureRises = true,
   constructionLabel = "SOLUTIONS",
-  finalHoldFraction = 0,
+  holdFinalFrame = false,
 }: ServicesSectionProps = {}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
   const [hoveredWord, setHoveredWord] = useState<string | null>(null);
+  const finalHoldFraction = holdFinalFrame ? 0.24 : 0;
 
   useEffect(() => {
     const track = trackRef.current;
@@ -104,7 +105,7 @@ export function ServicesSection({
     <div
       ref={trackRef}
       className={`services-scroll-track section-space ${className}`}
-      style={{ "--services-final-hold": `${finalHoldFraction * 100}svh` } as CSSProperties}
+      style={{ "--services-final-hold": finalHoldFraction } as CSSProperties}
     >
       <section
         ref={panelRef}

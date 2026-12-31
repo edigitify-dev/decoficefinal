@@ -26,7 +26,7 @@ export function HomePage() {
           background="light"
           architectureRises={false}
           constructionLabel="CONSTRUCTION"
-          finalHoldFraction={0.24}
+          holdFinalFrame
         />
         <ConsultationSection />
         <ProcessSection />

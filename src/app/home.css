@@ -681,7 +681,7 @@
 /* Services stay pinned while the image contracts and service labels reveal. */
 .services-scroll-track {
   position: relative;
-  height: calc(220svh + var(--services-final-hold, 0svh));
+  height: calc(220svh + 100svh * var(--services-final-hold, 0));
 }
 .services-section {
   position: sticky;

@@ -95,12 +95,12 @@
 
 .overviewPanel {
   position: sticky;
-  top: min(0px, 100dvh - var(--overview-height));
+  top: 0;
   display: flex;
-  min-height: max(100dvh, var(--overview-height));
+  min-height: 100dvh;
   flex-direction: column;
   justify-content: center;
-  padding: 10.8333vw 0 8.3333vw;
+  padding-block: min(8.3333vw, 8dvh);
   background: var(--background);
 }
 
@@ -124,14 +124,14 @@
 
 .overviewStatement {
   max-width: 70vw;
-  margin: 5.2778vw auto 0;
-  font-size: 2.9861vw;
+  margin: min(5.2778vw, 8dvh) auto 0;
+  font-size: min(2.9861vw, 6dvh);
   font-weight: 700;
   line-height: 1.18;
   -webkit-text-stroke: 0.012em currentColor;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-height: 481px) and (prefers-reduced-motion: no-preference) {
   .overviewLetter {
     transition: color 300ms ease;
   }
@@ -144,7 +144,7 @@
 .metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 8.8889vw 2.5vw 0;
+  margin: min(8.8889vw, 12dvh) 2.5vw 0;
   color: var(--brand);
 }
 
@@ -164,7 +164,7 @@
 }
 
 .metrics dd {
-  font-size: 6.1111vw;
+  font-size: min(6.1111vw, 12dvh);
   font-weight: 700;
   line-height: 1.1;
 }
@@ -789,7 +789,7 @@
   }
 
   .overviewPanel {
-    padding-block: 52px;
+    padding-block: min(52px, 8dvh);
   }
 
   .overviewServices {
@@ -904,7 +904,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-height: 480px), (prefers-reduced-motion: reduce) {
   .overview::after {
     display: none;
   }

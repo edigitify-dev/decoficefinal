@@ -190,7 +190,7 @@ export default function NriPage() {
         <NriProjectManagement />
 
         <div className={farmhouseStyles.page}>
-          <FarmhouseServices />
+          <FarmhouseServices holdFinalFrame />
           <FarmhouseLocations image={farmhouseImages.locations} />
           <PartnersSection
             className={farmhouseStyles.partners}
