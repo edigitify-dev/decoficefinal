@@ -18,6 +18,7 @@ type ServicesSectionProps = {
   background?: "dark" | "light";
   architectureRises?: boolean;
   constructionLabel?: string;
+  finalHoldFraction?: number;
 };
 
 export function ServicesSection({
@@ -29,24 +30,31 @@ export function ServicesSection({
   background = "dark",
   architectureRises = true,
   constructionLabel = "SOLUTIONS",
+  finalHoldFraction = 0,
 }: ServicesSectionProps = {}) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
   const [hoveredWord, setHoveredWord] = useState<string | null>(null);
 
   useEffect(() => {
     const track = trackRef.current;
-    if (!track) return;
+    const panel = panelRef.current;
+    if (!track || !panel) return;
 
     let frame = 0;
     const updateProgress = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const bounds = track.getBoundingClientRect();
-        const scrollDistance = Math.max(1, track.offsetHeight - window.innerHeight);
-        const nextProgress = Math.min(1, Math.max(0, -bounds.top / scrollDistance));
+        const panelHeight = panel.getBoundingClientRect().height;
+        const holdDistance = panelHeight * finalHoldFraction;
+        const animationDistance = Math.max(1, bounds.height - panelHeight - holdDistance);
+        const nextProgress = Math.min(1, Math.max(0, -bounds.top / animationDistance));
         setProgress((current) =>
-          Math.abs(current - nextProgress) < 0.004 ? current : nextProgress,
+          nextProgress > 0 && nextProgress < 1 && Math.abs(current - nextProgress) < 0.004
+            ? current
+            : nextProgress,
         );
       });
     };
@@ -59,7 +67,7 @@ export function ServicesSection({
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
     };
-  }, []);
+  }, [finalHoldFraction]);
 
   const words = [
     { text: "ARCHITECTURE", className: "word-architecture", start: 0.06, end: 1 },
@@ -96,9 +104,10 @@ export function ServicesSection({
     <div
       ref={trackRef}
       className={`services-scroll-track section-space ${className}`}
-      style={{ "--services-progress": progress } as CSSProperties}
+      style={{ "--services-final-hold": `${finalHoldFraction * 100}svh` } as CSSProperties}
     >
       <section
+        ref={panelRef}
         id="services"
         className="services-section relative overflow-hidden"
         aria-label={label}

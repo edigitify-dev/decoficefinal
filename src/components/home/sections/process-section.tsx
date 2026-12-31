@@ -36,7 +36,8 @@ export function ProcessSection() {
     const render = (now: number) => {
       frame = 0;
       const box = track.getBoundingClientRect();
-      const distance = box.height - panel.getBoundingClientRect().height;
+      const panelHeight = panel.getBoundingClientRect().height;
+      const distance = box.height - panelHeight;
       const travel = Math.min(box.height, Math.max(0, -box.top));
       const scrollPosition = distance > 0 ? travel / distance : 0;
       const progress = clamp(scrollPosition);
@@ -59,7 +60,15 @@ export function ProcessSection() {
         tile.style.setProperty("--near", near.toFixed(3));
       });
 
-      setActive(Math.min(last, Math.floor(progress * processSteps.length)));
+      const stepPosition = progress * processSteps.length;
+      const step = Math.min(last, Math.floor(stepPosition));
+      // The first step enters as the panel approaches its pin.
+      // Later steps rise in during the first quarter of their scroll range.
+      const reveal = clamp(
+        step === 0 ? 1 - box.top / (panelHeight * 0.42) : (stepPosition - step) / 0.25,
+      );
+      panel.style.setProperty("--process-stage-reveal", (1 - (1 - reveal) ** 2).toFixed(4));
+      setActive(step);
 
       if (Math.abs(target - current) > 0.001) schedule();
       else time = 0;
@@ -143,7 +152,7 @@ export function ProcessSection() {
 export function PhilosophySection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  usePinnedParallax(trackRef, panelRef);
+  usePinnedParallax(trackRef, panelRef, { copyEnd: 0.64 });
 
   return (
     <section className="philosophy-section bg-ink text-paper" aria-label="Our approach to design">

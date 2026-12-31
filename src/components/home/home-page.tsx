@@ -22,9 +22,11 @@ export function HomePage() {
         <DesignStylesSection />
         <PartnersSection />
         <ServicesSection
+          className="home-services"
           background="light"
           architectureRises={false}
           constructionLabel="CONSTRUCTION"
+          finalHoldFraction={0.24}
         />
         <ConsultationSection />
         <ProcessSection />

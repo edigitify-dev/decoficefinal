@@ -100,9 +100,6 @@ export function DesignStylesSection() {
                     onClick={() => setSelectedStyle(style)}
                   >
                     <span className="style-trigger-label">{style.name}</span>
-                    <span className="style-trigger-sizer" aria-hidden="true">
-                      {style.name}
-                    </span>
                   </button>
                   {index < row.length - 1 && (
                     <Image

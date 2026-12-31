@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://app.cal.com/embed/embed.js", (route) => route.abort());
 });
 
-test("the meeting section links to the live calendar when the embed is blocked", async ({
+test("the meeting section requests a light calendar and provides a fallback link", async ({
   page,
 }) => {
   const embedRequest = page.waitForRequest("https://app.cal.com/embed/embed.js");
@@ -14,6 +14,32 @@ test("the meeting section links to the live calendar when the embed is blocked",
   await expect(
     page.locator("#meeting").getByRole("link", { name: "Open booking calendar on Cal.com" }),
   ).toHaveAttribute("href", "https://cal.com/decofice-consult/30min");
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const { Cal } = window as Window & {
+          Cal?: { ns: Record<string, { q: ArrayLike<unknown>[] }> };
+        };
+        return Cal?.ns["decofice-consultation"]?.q.map((command) => Array.from(command));
+      }),
+    )
+    .toEqual(
+      expect.arrayContaining([
+        [
+          "inline",
+          expect.objectContaining({ config: expect.objectContaining({ theme: "light" }) }),
+        ],
+        [
+          "ui",
+          expect.objectContaining({
+            theme: "light",
+            cssVarsPerTheme: expect.objectContaining({
+              light: expect.objectContaining({ "cal-bg": "#ffffff" }),
+            }),
+          }),
+        ],
+      ]),
+    );
 });
 
 test("direct contact cards use the supplied email, phone and WhatsApp details", async ({

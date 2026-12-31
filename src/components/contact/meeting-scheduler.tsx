@@ -6,14 +6,23 @@ import styles from "./contact-page.module.css";
 
 const calLink = "decofice-consult/30min";
 const namespace = "decofice-consultation";
+const theme = "light";
 
 export function MeetingScheduler() {
   useEffect(() => {
     void getCalApi({ namespace }).then((cal) => {
       cal("ui", {
-        theme: "dark",
+        theme,
         layout: "month_view",
-        cssVarsPerTheme: { dark: { "cal-brand": "#23995a" }, light: {} },
+        cssVarsPerTheme: {
+          dark: {},
+          light: {
+            "cal-bg": "#ffffff",
+            "cal-brand": "#23995a",
+            "cal-brand-text": "#08170e",
+            spacing: "clamp(4.5px, 1.3vw, 5px)",
+          },
+        },
       });
     });
   }, []);
@@ -27,7 +36,7 @@ export function MeetingScheduler() {
       <Cal
         namespace={namespace}
         calLink={calLink}
-        config={{ layout: "month_view", theme: "dark", useSlotsViewOnSmallScreen: "true" }}
+        config={{ layout: "month_view", theme, useSlotsViewOnSmallScreen: "true" }}
       />
       <a className={styles.bookingLink} href={`https://cal.com/${calLink}`}>
         Open booking calendar on Cal.com

@@ -22,24 +22,16 @@ export function DisciplinesSection() {
     const style = panelRef.current?.style;
     if (!style) return;
     style.setProperty("--discipline-reveal", String(blendAt(position, 1, reducedMotion)));
-    disciplines.forEach((_, index) => {
-      const transitionIn = index === 0 ? 0 : blendAt(position, index + 1, reducedMotion);
-      const transitionOut =
-        index === disciplines.length - 1 ? 0 : blendAt(position, index + 2, reducedMotion);
-      const weight =
-        index === 0 ? 1 - transitionOut : index === disciplines.length - 1
-          ? transitionIn
-          : transitionIn * (1 - transitionOut);
-      style.setProperty(`--discipline-card-${index}`, String(weight));
-    });
-    style.setProperty(
-      "--discipline-progress",
-      String(Math.min(1, Math.max(0, (position - 1) / (disciplines.length - 1)))),
-    );
+    let linePosition = 0;
+    for (let index = 1; index < disciplines.length; index += 1) {
+      linePosition += blendAt(position, index + 1, reducedMotion);
+    }
+    style.setProperty("--discipline-line-position", String(linePosition));
   }, []);
   const stage = useScrollSequence({ trackRef, panelRef, steps, onProgress: updateProgress }) - 1;
   const isIntro = stage === -1;
-  const current = disciplines[Math.max(0, stage)];
+  const activeIndex = Math.max(0, stage);
+  const current = disciplines[activeIndex];
 
   return (
     <section
@@ -61,16 +53,11 @@ export function DisciplinesSection() {
               width={index === 0 ? 1200 : index === 1 ? 736 : 1200}
               height={index === 0 ? 750 : index === 1 ? 414 : 675}
               alt={
-                discipline.title === current.title
+                index === activeIndex
                   ? `${discipline.title} architecture and interior design by Decofice`
                   : ""
               }
-              className={`discipline-image discipline-image--${discipline.imageClass} ${Math.max(0, stage) === index ? "is-active" : ""}`}
-              style={
-                {
-                  "--discipline-weight": `var(--discipline-card-${index}, ${index === 0 ? 1 : 0})`,
-                } as CSSProperties
-              }
+              className={`discipline-image discipline-image--${discipline.imageClass}${index === activeIndex ? " is-active" : ""}`}
               sizes="100vw"
               loading="eager"
             />
@@ -78,7 +65,11 @@ export function DisciplinesSection() {
         </div>
         <div className="discipline-gradient" />
         <div className="discipline-content" aria-hidden={isIntro} inert={isIntro}>
-          <div className="discipline-progress" aria-hidden="true">
+          <div
+            className="discipline-progress"
+            style={{ "--discipline-count": disciplines.length } as CSSProperties}
+            aria-hidden="true"
+          >
             <Image src={assets.rules.panel} width={1440} height={1} alt="" />
             <Image
               src={assets.rules.active[0]}
@@ -92,13 +83,8 @@ export function DisciplinesSection() {
             {disciplines.map((discipline, index) => (
               <div
                 key={discipline.title}
-                className="discipline-copy-grid grid"
+                className={`discipline-copy-grid grid${index === activeIndex ? " is-active" : ""}`}
                 data-discipline={discipline.imageClass}
-                style={
-                  {
-                    "--discipline-weight": `var(--discipline-card-${index}, ${index === 0 ? 1 : 0})`,
-                  } as CSSProperties
-                }
                 aria-hidden={stage !== index}
                 inert={stage !== index}
               >

@@ -36,7 +36,9 @@ for (const viewport of [
   { width: 1280, height: 650 },
   { width: 390, height: 844 },
 ]) {
-  test(`hero parallax pans, pushes in and releases at ${viewport.width}px`, async ({ page }) => {
+  test(`hero parallax pans, zooms slightly and releases at ${viewport.width}px`, async ({
+    page,
+  }) => {
     await page.setViewportSize(viewport);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
@@ -47,7 +49,6 @@ for (const viewport of [
     const background = hero.locator(".hero-background");
     const content = hero.locator(".hero-content");
     const heading = hero.getByRole("heading", { level: 1 });
-    const description = hero.locator(".hero-description");
     const matrix = async (layer: typeof background) => {
       return layer.evaluate((element) => {
         const transform = new DOMMatrix(getComputedStyle(element).transform);
@@ -60,21 +61,30 @@ for (const viewport of [
     await expect(hero).toHaveCSS("position", "sticky");
     await expect(heading).toBeInViewport();
     await expect(hero.getByRole("link", { name: "Submit Your Enquiry" })).toBeInViewport();
-    const distance = await track.evaluate((element) => element.clientHeight - innerHeight);
+    expect((await matrix(background)).scale).toBe(1);
+    const distance = viewport.height * (viewport.width >= 768 ? 1.44 : 0.93);
 
-    await scrollTo(distance * 0.24);
+    await scrollTo(distance * 0.4);
     await expect.poll(async () => (await matrix(background)).y).toBeLessThan(-40);
     await expect
       .poll(async () => (await matrix(content)).y - (await matrix(background)).y)
       .toBeLessThan(-25);
-    expect((await matrix(background)).scale).toBe(1);
-    const headingBox = (await heading.boundingBox())!;
-    expect((await description.boundingBox())!.y).toBeGreaterThan(headingBox.y + headingBox.height);
+    const contentHeight = await content.evaluate(
+      (element) => element.getBoundingClientRect().height,
+    );
+    await expect.poll(async () => (await matrix(content)).y).toBeLessThan(-contentHeight * 0.47);
+    await expect.poll(async () => (await matrix(background)).scale).toBeGreaterThan(1.002);
+    const copyGap = await hero.evaluate((element) => {
+      const heading = element.querySelector("h1")!.getBoundingClientRect();
+      const description = element.querySelector(".hero-description")!.getBoundingClientRect();
+      return description.top - heading.bottom;
+    });
+    expect(copyGap).toBeGreaterThan(0);
 
-    await scrollTo(distance * 0.9);
-    await expect.poll(async () => (await matrix(background)).scale).toBeGreaterThan(1.008);
+    await scrollTo(distance * 0.99);
     const minTravel = viewport.height * (viewport.width >= 768 ? 0.48 : 0.34);
     await expect.poll(async () => (await matrix(background)).y).toBeLessThan(1 - minTravel);
+    await expect.poll(async () => (await matrix(background)).scale).toBeCloseTo(1.02, 3);
     const heroBox = (await hero.boundingBox())!;
     const scene = (await background.boundingBox())!;
     const { skyWidth, poolWidth, poolOffset } = await hero.evaluate((element) => {
@@ -95,10 +105,10 @@ for (const viewport of [
       true,
     );
 
-    await scrollTo(distance + viewport.height * 0.2);
-    await expect.poll(async () => (await hero.boundingBox())!.y).toBeLessThan(-100);
-    const peakScale = viewport.width >= 768 ? 1.03 : 1.02;
-    await expect.poll(async () => (await matrix(background)).scale).toBeCloseTo(peakScale, 3);
+    await scrollTo(distance + 24);
+    await expect.poll(async () => (await hero.boundingBox())!.y).toBeLessThan(-20);
+    await expect.poll(async () => (await matrix(background)).scale).toBe(1.02);
+    await expect(page.locator("#about")).toBeInViewport();
 
     await scrollTo(0);
     await expect.poll(async () => (await matrix(content)).y).toBe(0);
@@ -113,7 +123,9 @@ for (const viewport of [
     );
   });
 
-  test(`quote parallax pans, pushes in and releases at ${viewport.width}px`, async ({ page }) => {
+  test(`quote text rises early while the background follows hero timing at ${viewport.width}px`, async ({
+    page,
+  }) => {
     await page.setViewportSize(viewport);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
@@ -124,6 +136,12 @@ for (const viewport of [
     const panel = track.locator(".philosophy-quote-panel");
     const background = panel.locator(".philosophy-background");
     const content = panel.locator(".philosophy-quote-content");
+    const quote = panel.locator("blockquote");
+    const getQuoteTop = () =>
+      quote.evaluate((element) => {
+        const panel = element.closest(".philosophy-quote-panel")!;
+        return element.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+      });
     const getTransform = (layer: typeof background) =>
       layer.evaluate((element) => {
         const matrix = new DOMMatrix(getComputedStyle(element).transform);
@@ -141,20 +159,32 @@ for (const viewport of [
         element.getBoundingClientRect().height -
         element.firstElementChild!.getBoundingClientRect().height,
     );
+    expect(distance).toBeCloseTo(viewport.height * (viewport.width >= 768 ? 1.44 : 0.93), 1);
     await scrollTo(0);
-    await expect(panel.locator("blockquote")).toBeInViewport({ ratio: 1 });
-    await expect.poll(() => getTransform(background)).toEqual({ y: 0, scale: 1 });
-
-    await scrollTo(distance * 0.24);
-    await expect.poll(async () => (await getTransform(background)).y).toBeLessThan(-30);
-    await expect
-      .poll(async () => (await getTransform(content)).y - (await getTransform(background)).y)
-      .toBeLessThan(-25);
+    await expect(quote).toBeInViewport({ ratio: 1 });
+    await expect.poll(async () => (await getTransform(background)).y).toBeCloseTo(0, 2);
     expect((await getTransform(background)).scale).toBe(1);
+    const minimumQuoteTop = viewport.width >= 768 ? viewport.height * 0.3 : viewport.height * 0.18;
+    await expect.poll(getQuoteTop).toBeGreaterThan(minimumQuoteTop);
 
-    await scrollTo(distance * 0.94);
-    await expect.poll(async () => (await getTransform(background)).scale).toBeGreaterThan(1.01);
-    const minTravel = viewport.height * (viewport.width >= 768 ? 0.4 : 0.3);
+    const contentHeight = await content.evaluate(
+      (element) => element.getBoundingClientRect().height,
+    );
+    await scrollTo(distance * 0.16);
+    await expect
+      .poll(async () => (await getTransform(content)).y)
+      .toBeLessThan(-contentHeight * 0.15);
+
+    await scrollTo(distance * 0.4);
+    await expect.poll(async () => (await getTransform(background)).y).toBeLessThan(-40);
+    await expect.poll(async () => (await getTransform(background)).scale).toBeGreaterThan(1.002);
+    await expect
+      .poll(async () => (await getTransform(content)).y)
+      .toBeLessThan(-contentHeight * 0.7);
+
+    await scrollTo(distance * 0.99);
+    await expect.poll(async () => (await getTransform(background)).scale).toBeCloseTo(1.02, 3);
+    const minTravel = viewport.height * (viewport.width >= 768 ? 0.48 : 0.34);
     await expect.poll(async () => (await getTransform(background)).y).toBeLessThan(1 - minTravel);
     const panelBox = (await panel.boundingBox())!;
     const imageBox = (await background.boundingBox())!;
@@ -164,12 +194,12 @@ for (const viewport of [
 
     await scrollTo(distance + viewport.height * 0.2);
     await expect.poll(async () => (await panel.boundingBox())!.y).toBeLessThan(-100);
-    const peakScale = viewport.width >= 768 ? 1.03 : 1.02;
-    await expect.poll(async () => (await getTransform(background)).scale).toBeCloseTo(peakScale, 3);
+    await expect.poll(async () => (await getTransform(background)).scale).toBeCloseTo(1.02, 3);
 
     await scrollTo(0);
-    await expect.poll(() => getTransform(background)).toEqual({ y: 0, scale: 1 });
-    await expect.poll(() => getTransform(content)).toEqual({ y: 0, scale: 1 });
+    await expect.poll(async () => (await getTransform(background)).y).toBeCloseTo(0, 2);
+    await expect.poll(async () => (await getTransform(content)).y).toBeCloseTo(0, 2);
+    expect((await getTransform(background)).scale).toBe(1);
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(panel).toHaveCSS("position", "relative");
@@ -181,7 +211,7 @@ for (const viewport of [
   });
 }
 
-test("about and service panels reproduce the 500 ms click transitions", async ({ page }) => {
+test("the about panel reproduces the 500 ms click transition", async ({ page }) => {
   await page.goto("/");
   const about = page.locator("#about");
   const aboutTrigger = about.getByRole("button");
@@ -200,16 +230,77 @@ test("about and service panels reproduce the 500 ms click transitions", async ({
   ).toBe("0.5s");
   await aboutTrigger.press("Space");
   await expect(aboutTrigger).toHaveAttribute("aria-expanded", "false");
-  const services = page.locator("#services");
-  await services.getByRole("button").click({ position: { x: 40, y: 40 } });
-  await expect(services.getByRole("button")).toHaveAttribute("aria-expanded", "true");
-  await expect
-    .poll(() =>
-      services
-        .locator(".services-photo")
-        .evaluate((element) => Math.round(element.getBoundingClientRect().width)),
-    )
-    .toBe(1098);
+});
+
+for (const viewport of [
+  { width: 1440, height: 1000 },
+  { width: 390, height: 844 },
+]) {
+  test(`services hold the full Architecture reveal before releasing at ${viewport.width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    const track = page.locator(".services-scroll-track");
+    const panel = track.getByRole("region", { name: "Services" });
+    const architecture = panel.locator(".service-words--on-background .word-architecture");
+    const photo = panel.locator(".services-photo");
+    const scrollTo = (phase: number) =>
+      track.evaluate((element, phase) => {
+        const bounds = element.getBoundingClientRect();
+        const panelHeight = element.firstElementChild!.getBoundingClientRect().height;
+        window.scrollTo({
+          top: window.scrollY + bounds.top + phase * panelHeight,
+          behavior: "instant",
+        });
+      }, phase);
+
+    await scrollTo(0.6);
+    await expect
+      .poll(() =>
+        photo.evaluate((element) => parseFloat(getComputedStyle(element).clipPath.slice(6))),
+      )
+      .toBeCloseTo(7, 1);
+    await expect(architecture).toHaveCSS("clip-path", /^inset\(0px [1-9][\d.]*% 0px 0px\)$/);
+
+    for (const phase of [1.24, 1.4]) {
+      await scrollTo(phase);
+      await expect(architecture).toHaveCSS("clip-path", "inset(0px 0% 0px 0px)");
+      await expect(architecture).toBeInViewport({ ratio: 1 });
+      await expect(photo).toHaveCSS("clip-path", "inset(14% 12% round 4px)");
+      expect((await panel.boundingBox())!.y).toBe(0);
+    }
+
+    await scrollTo(1.55);
+    expect((await panel.boundingBox())!.y).toBeLessThan(0);
+    await expect(page.getByRole("region", { name: "Specialist consultations" })).toBeInViewport();
+  });
+}
+
+test("design style names have compact, even spacing", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const styles = page.getByRole("region", { name: "Every style, designed with intent." });
+  const buttons = styles.getByRole("button");
+  await expect(buttons).toHaveCount(9);
+
+  for (const { width, gap } of [
+    { width: 1440, gap: 25 },
+    { width: 390, gap: 17 },
+  ]) {
+    await page.setViewportSize({ width, height: 844 });
+    const gaps = await buttons.evaluateAll((elements) => {
+      const bounds = elements.map((element) => element.getBoundingClientRect());
+      return bounds.slice(1).flatMap((current, index) => {
+        const previous = bounds[index];
+        return current.top === previous.top ? [current.left - previous.right] : [];
+      });
+    });
+    expect(gaps.length).toBeGreaterThan(0);
+    for (const measuredGap of gaps) {
+      expect(measuredGap).toBeCloseTo(gap, 1);
+    }
+  }
 });
 
 for (const viewport of [
@@ -221,9 +312,19 @@ for (const viewport of [
     page,
   }) => {
     await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
     const track = page.locator("#disciplines");
     const panel = track.locator(".discipline-section");
+    const activeLine = panel.locator(".active-progress");
+    const names = [
+      "Residential",
+      "Commercial",
+      "Resorts & Hotels",
+      "Weekend Homes",
+      "For NRIs & Indians Abroad",
+      "Global Design Consultation",
+    ];
     await expect(panel).toHaveCount(1);
     await expect(track.locator(".panel-trigger")).toHaveCount(0);
     const scrollToPhase = async (phase: number) => {
@@ -233,6 +334,12 @@ for (const viewport of [
         window.scrollTo({ top: start + offset * panelHeight, behavior: "instant" });
       }, phase);
     };
+    const getLinePosition = () =>
+      activeLine.evaluate((element) => {
+        const line = element.getBoundingClientRect();
+        const track = element.parentElement!.getBoundingClientRect();
+        return (line.left - track.left) / track.width;
+      });
 
     await scrollToPhase(0.25);
     await expect(track).toHaveAttribute("aria-label", "The disciplines — What we do");
@@ -246,51 +353,84 @@ for (const viewport of [
       .toBeCloseTo(0.5, 1);
 
     const images = panel.locator(".discipline-image");
-    for (const [index, name] of ["Residential", "Resorts & Hotels", "Commercial"].entries()) {
+    const copy = panel.locator(".discipline-copy-grid");
+    await expect(images).toHaveCount(names.length);
+    const lineWidth = await activeLine.evaluate(
+      (element) => element.getBoundingClientRect().width / element.parentElement!.clientWidth,
+    );
+    expect(lineWidth).toBeCloseTo(1 / names.length, 3);
+
+    for (const [index, name] of names.entries()) {
       if (index > 0) {
+        await scrollToPhase(index + 0.9);
+        await expect(images.nth(index)).toBeHidden();
+        await expect(copy.nth(index)).toBeHidden();
         await scrollToPhase(index + 1);
-        await expect
-          .poll(() =>
-            images.nth(index).evaluate((element) => Number(getComputedStyle(element).opacity)),
-          )
-          .toBeCloseTo(0.5, 1);
-        await expect(images.nth(index - 1)).toHaveCSS("opacity", "1");
+        await expect.poll(getLinePosition).toBeCloseTo((index - 0.5) / names.length, 2);
+        await scrollToPhase(index + 1.1);
+        await expect(images.nth(index - 1)).toBeHidden();
+        await expect(copy.nth(index - 1)).toBeHidden();
+        await expect(images.nth(index)).toBeVisible();
+        await expect(images.nth(index)).toHaveCSS("opacity", "1");
+        await expect(copy.nth(index)).toBeVisible();
+        await expect(copy.nth(index)).toHaveCSS("opacity", "1");
       }
       await scrollToPhase(index + 1.25);
       await expect(track).toHaveAttribute("aria-label", name);
       await expect
         .poll(() => panel.evaluate((element) => Math.round(element.getBoundingClientRect().top)))
         .toBe(0);
-      await expect(panel.locator(".discipline-image.is-active")).toHaveCSS("opacity", "1");
+      await expect(images.nth(index)).toBeVisible();
       await expect(panel.getByRole("link")).toBeInViewport({ ratio: 1 });
+      if (index >= 4) {
+        const heading = panel.getByRole("heading", { name });
+        await page.evaluate(() => document.fonts.ready);
+        await expect(heading).toBeInViewport({ ratio: 1 });
+        expect(
+          await heading.evaluate((element) => {
+            const text = document.createRange();
+            text.selectNodeContents(element);
+            return (
+              text.getClientRects().length === 1 &&
+              text.getBoundingClientRect().right <=
+                element.parentElement!.getBoundingClientRect().right
+            );
+          }),
+        ).toBe(true);
+      }
+      await expect.poll(getLinePosition).toBeCloseTo(index / names.length, 3);
+      await scrollToPhase(index + 1.65);
+      await expect.poll(getLinePosition).toBeCloseTo(index / names.length, 3);
     }
 
-    await scrollToPhase(3.9);
-    await expect(track).toHaveAttribute("aria-label", "Commercial");
+    await scrollToPhase(names.length + 0.9);
+    await expect(track).toHaveAttribute("aria-label", names[names.length - 1]);
     await expect
       .poll(() => panel.evaluate((element) => Math.round(element.getBoundingClientRect().top)))
       .toBe(0);
-    await scrollToPhase(4.5);
+    await scrollToPhase(names.length + 1.5);
     await expect
       .poll(() => panel.evaluate((element) => element.getBoundingClientRect().top))
       .toBeLessThan(0);
     await expect(page.locator("#projects-title")).toBeInViewport();
 
     await scrollToPhase(2);
-    await expect
-      .poll(() => images.nth(1).evaluate((element) => Number(getComputedStyle(element).opacity)))
-      .toBeCloseTo(0.5, 1);
+    await expect.poll(getLinePosition).toBeCloseTo(0.5 / names.length, 2);
     await scrollToPhase(1.25);
     await expect(track).toHaveAttribute("aria-label", "Residential");
+    await expect(images.nth(1)).toBeHidden();
+    await expect.poll(getLinePosition).toBeCloseTo(0, 3);
     await expect
       .poll(() => panel.evaluate((element) => Math.round(element.getBoundingClientRect().top)))
       .toBe(0);
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await scrollToPhase(2.1);
-    await expect(images.nth(1)).toHaveCSS("opacity", "1");
+    await expect(images.nth(1)).toBeVisible();
+    await expect.poll(getLinePosition).toBeCloseTo(1 / names.length, 3);
     await scrollToPhase(1.9);
-    await expect(images.nth(1)).toHaveCSS("opacity", "0");
+    await expect(images.nth(1)).toBeHidden();
+    await expect.poll(getLinePosition).toBeCloseTo(0, 3);
   });
 }
 
@@ -339,6 +479,23 @@ for (const viewport of [
     await scrollToProgress(0);
     await expect.poll(getPanelTop).toBe(0);
     await expect.poll(getTurn).toBeCloseTo(0, 1);
+    await expect(activeStage).toHaveCSS("opacity", "1");
+
+    await scrollToProgress(0.22);
+    await expect(activeStep).toHaveText("Design");
+    await expect.poll(getPanelTop).toBe(0);
+    await expect
+      .poll(() => activeStage.evaluate((element) => parseFloat(getComputedStyle(element).opacity)))
+      .toBeCloseTo(0.64, 1);
+    const enteringTop = (await activeStage.boundingBox())!.y;
+
+    await scrollToProgress(0.27);
+    await expect(activeStage).toHaveCSS("opacity", "1");
+    const settledTop = (await activeStage.boundingBox())!.y;
+    expect(enteringTop).toBeGreaterThan(settledTop + 10);
+
+    await scrollToProgress(0.32);
+    expect((await activeStage.boundingBox())!.y).toBe(settledTop);
 
     for (const [index, title] of [
       "Discover",
@@ -366,6 +523,7 @@ for (const viewport of [
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect.poll(getTurn).toBe(240);
+    await expect(activeStage).toHaveCSS("translate", "none");
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await expect.poll(getTurn).toBeCloseTo(264, 0);
 
@@ -389,16 +547,29 @@ for (const viewport of [
   });
 }
 
-test("consultation hover raises a soft green fill from the bottom", async ({ page }) => {
+test("consultation hover raises a solid green fill with white text", async ({ page }) => {
   await page.goto("/");
   const row = page.getByRole("link", { name: "Vastu Consultation", exact: true });
   const fillOffset = () =>
     row.evaluate((element) => new DOMMatrix(getComputedStyle(element, "::before").transform).m42);
 
+  expect(
+    await row.evaluate((element) => {
+      const fill = getComputedStyle(element, "::before");
+      return {
+        color: fill.backgroundColor,
+        image: fill.backgroundImage,
+        duration: fill.transitionDuration,
+      };
+    }),
+  ).toEqual({ color: "rgb(37, 151, 91)", image: "none", duration: "0.72s" });
   expect(await fillOffset()).toBeGreaterThan(0);
   await row.hover();
+  expect(await row.evaluate((element) => getComputedStyle(element).color)).toBe(
+    "rgb(255, 255, 255)",
+  );
   await expect.poll(fillOffset).toBe(0);
-  await expect(row.locator("span")).toHaveCSS("font-size", "48px");
+  await expect(row.locator("span")).toHaveCSS("font-size", "42px");
   await expect(row.locator("img")).toHaveCSS("opacity", "0");
   expect(await row.evaluate((element) => getComputedStyle(element, "::before").clipPath)).toBe(
     "none",

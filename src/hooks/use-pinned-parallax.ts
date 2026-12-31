@@ -14,6 +14,7 @@ function easeInOut(value: number) {
 export function usePinnedParallax(
   trackRef: RefObject<HTMLElement | null>,
   panelRef: RefObject<HTMLElement | null>,
+  { copyEnd = 0.8 } = {},
 ) {
   useEffect(() => {
     const track = trackRef.current;
@@ -29,10 +30,9 @@ export function usePinnedParallax(
     const readProgress = () => clampProgress(-track.getBoundingClientRect().top / scrollDistance);
 
     const render = () => {
-      panel.style.setProperty("--parallax-copy-progress", String(easeInOut(progress / 0.54)));
-      panel.style.setProperty("--parallax-pan-progress", String(easeInOut(progress / 0.6)));
-      const pushIn = clampProgress((progress - 0.6) / 0.4);
-      panel.style.setProperty("--parallax-zoom-progress", String(pushIn ** 2));
+      panel.style.setProperty("--parallax-copy-progress", String(easeInOut(progress / copyEnd)));
+      panel.style.setProperty("--parallax-pan-progress", String(easeInOut(progress)));
+      panel.style.setProperty("--parallax-zoom-progress", String(progress ** 2));
     };
 
     const updatePosition = (now: number) => {
@@ -91,5 +91,5 @@ export function usePinnedParallax(
       panel.style.removeProperty("--parallax-pan-progress");
       panel.style.removeProperty("--parallax-zoom-progress");
     };
-  }, [trackRef, panelRef]);
+  }, [trackRef, panelRef, copyEnd]);
 }

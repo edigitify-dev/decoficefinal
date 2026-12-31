@@ -66,6 +66,12 @@
   text-align: center;
 }
 
+@media (max-width: 767px) {
+  .scheduler {
+    margin-inline: -12px;
+  }
+}
+
 .bookingLink {
   display: inline-block;
   margin-top: 16px;
